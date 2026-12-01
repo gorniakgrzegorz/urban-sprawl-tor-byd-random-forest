@@ -2,7 +2,7 @@
 
 **Strona projektu:** https://landcoverrewind.pl/
 
-**Aplikacja Land Cover Rewind 1985–2025** dla dowolnego obszaru, bez konta Google: folder aplikacja w tym repozytorium, DOI https://doi.org/10.5281/zenodo.24332552
+**Aplikacja Land Cover Rewind 1985–2025** dla dowolnego obszaru, bez konta Google: folder aplikacja w tym repozytorium, DOI wszystkich wersji https://doi.org/10.5281/zenodo.24332551. Od wersji 1.5.0 mapy pokrycia terenu są zapisywane także jako jednorodne poligony w pliku GeoPackage.
 
 Kod analizy (notatnik Google Colab) i dane wynikowe do rekonstrukcji przyrostu zabudowy Torunia i Bydgoszczy w latach 1975–2025. Klasyfikator Random Forest uczony wyłącznie na współczesnych etykietach Dynamic World 2025 jest stosowany wstecz do archiwalnych zdjęć Landsat (1985–2025) i, przez most sensorowy w epoce 1985, do zdjęć Landsat MSS (1975 i 1980). Na tej podstawie liczone są wskaźniki urban sprawl, metryki krajobrazowe oraz wskaźnik SDG 11.3.1 (LCRPGR), także na siatce kilometrowej spisów powszechnych NSP 2011 i NSP 2021.
 
