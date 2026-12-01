@@ -1,6 +1,6 @@
 # Seria zabudowy Torunia i Bydgoszczy 1975–2025 z klasyfikatora Random Forest uczonego na etykietach Dynamic World
 
-**Strona projektu:** https://gorniakgrzegorz.github.io/urban-sprawl-tor-byd-random-forest/
+**Strona projektu:** https://landcoverrewind.pl/
 
 **Aplikacja Land Cover Rewind 1985–2025** dla dowolnego obszaru, bez konta Google: folder aplikacja w tym repozytorium, DOI https://doi.org/10.5281/zenodo.24332552
 
