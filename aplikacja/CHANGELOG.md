@@ -1,12 +1,14 @@
 # Changelog
 
 ## 1.5.1 (2026-12-01)
+- Zenodo DOI of this version: 10.5281/zenodo.24715202.
+- The files table of the browser app lists the new raster and describes `input_scenes.csv` and `metadata.json` accordingly.
 - Provenance of the inputs. `metadata.json` keeps `scenes` (identifiers returned by the catalogue search) and adds `observation_days` per epoch: the number of solar days found, the number that delivered at least one non-fill pixel in the grid, and the list of days without data (no coverage of the area or an unreadable scene; reading does not stop on errors). `input_scenes.csv` has the same two counts.
 - New output `clear_observations_<epoch>.tif`: the number of clear June–September observations behind the summer median of each pixel (uint16, 65535 outside the area); `input_scenes.csv` adds its median and 5th percentile within the area.
 - Extent mask: `metadata.json` adds `extent_years_loaded`, and the log prints a warning when one of the IO LULC maps cannot be read and the mask is built from the remaining one.
 - The features, probabilities, series, four-class maps and polygons are unchanged from 1.5.0: a run of the example area gives identical rasters (file `analysis/eq_compare_1.5.0_1.5.1.json` in the repository).
 - Tests: provenance outputs of a whole run, the count of clear observations and the extent-mask report (24 tests); GitHub Actions also runs the tests on Windows and macOS.
-- Root `README.md` of the repository starts with an English summary; git tags mark the releases.
+- Root `README.md` of the repository starts with an English summary and lists the commits of the releases.
 
 ## 1.5.0 (2026-12-01)
 - Zenodo DOI of this version: 10.5281/zenodo.24713829.

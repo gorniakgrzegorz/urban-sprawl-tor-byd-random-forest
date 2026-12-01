@@ -1,0 +1,62 @@
+{
+ "machine": "Linux, 2 cores, 8 GB RAM (cloud virtual machine), data read over the network, eight download threads",
+ "software": "landcoverrewind 1.5.1 (commit e2ee1fe), command line, nine epochs, default settings, empty output folder",
+ "runs": {
+  "example_9km2_run1": {
+   "seconds": 310.5,
+   "peak_rss_mb": 650
+  },
+  "example_9km2_run2": {
+   "seconds": 308.2,
+   "peak_rss_mb": 642
+  },
+  "example_9km2_run3": {
+   "seconds": 314.1,
+   "peak_rss_mb": 645
+  },
+  "torun_115.6km2": {
+   "seconds": 532.6,
+   "peak_rss_mb": 1945
+  },
+  "bydgoszcz_175.8km2": {
+   "seconds": 871.8,
+   "peak_rss_mb": 4137
+  }
+ },
+ "polygon_export_of_finished_run": {
+  "example_9km2": {
+   "seconds": [
+    0.69,
+    0.27,
+    0.21
+   ],
+   "polygons": 900,
+   "size_mb": 0.7,
+   "layers": 9
+  },
+  "torun": {
+   "seconds": [
+    1.36,
+    1.18,
+    1.51
+   ],
+   "polygons": 22964,
+   "size_mb": 10.59,
+   "layers": 9
+  },
+  "bydgoszcz": {
+   "seconds": [
+    1.78,
+    1.9,
+    2.02
+   ],
+   "polygons": 35413,
+   "size_mb": 15.6,
+   "layers": 9
+  }
+ },
+ "baseline_1.5.0_example": {
+  "seconds": 308.6,
+  "peak_rss_mb": 642
+ }
+}

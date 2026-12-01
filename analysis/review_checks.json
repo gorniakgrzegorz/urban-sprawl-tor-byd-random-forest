@@ -1,0 +1,975 @@
+{
+ "torun": {
+  "software": "landcoverrewind 1.5.1",
+  "area_km2": 115.55,
+  "clear_observations": {
+   "1985": {
+    "median": 12.0,
+    "p5": 10.0,
+    "p95": 14.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 53,
+    "days_with_data": 53,
+    "scenes": 53
+   },
+   "1990": {
+    "median": 15.0,
+    "p5": 12.0,
+    "p95": 17.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 60,
+    "days_with_data": 60,
+    "scenes": 60
+   },
+   "1995": {
+    "median": 14.0,
+    "p5": 12.0,
+    "p95": 17.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 56,
+    "days_with_data": 56,
+    "scenes": 56
+   },
+   "2000": {
+    "median": 13.0,
+    "p5": 9.0,
+    "p95": 17.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 92,
+    "days_with_data": 92,
+    "scenes": 92
+   },
+   "2005": {
+    "median": 25.0,
+    "p5": 21.0,
+    "p95": 28.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 86,
+    "days_with_data": 86,
+    "scenes": 86
+   },
+   "2010": {
+    "median": 27.0,
+    "p5": 23.0,
+    "p95": 32.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 108,
+    "days_with_data": 108,
+    "scenes": 108
+   },
+   "2015": {
+    "median": 15.0,
+    "p5": 12.0,
+    "p95": 18.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 60,
+    "days_with_data": 60,
+    "scenes": 60
+   },
+   "2020": {
+    "median": 11.0,
+    "p5": 9.0,
+    "p95": 14.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0001,
+    "days_found": 52,
+    "days_with_data": 52,
+    "scenes": 52
+   },
+   "2025": {
+    "median": 34.0,
+    "p5": 29.0,
+    "p95": 39.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 134,
+    "days_with_data": 134,
+    "scenes": 134
+   }
+  },
+  "wsf_evolution": {
+   "1985": {
+    "series": {
+     "f1": 0.6702,
+     "pa": 0.681,
+     "ua": 0.6598,
+     "n": 128393,
+     "ref_ha": 3594.0
+    },
+    "single_epoch": {
+     "f1": 0.5798,
+     "pa": 0.7013,
+     "ua": 0.4942,
+     "n": 128393,
+     "ref_ha": 3594.0
+    },
+    "by_clear_observations": {
+     "6-9": {
+      "share_of_area": 0.0295,
+      "series": {
+       "f1": 0.5904,
+       "pa": 0.5931,
+       "ua": 0.5877,
+       "n": 3788,
+       "ref_ha": 68.1
+      },
+      "single_epoch": {
+       "f1": 0.474,
+       "pa": 0.609,
+       "ua": 0.388,
+       "n": 3788,
+       "ref_ha": 68.1
+      }
+     },
+     "10-max": {
+      "share_of_area": 0.9705,
+      "series": {
+       "f1": 0.6717,
+       "pa": 0.6827,
+       "ua": 0.6611,
+       "n": 124605,
+       "ref_ha": 3525.8
+      },
+      "single_epoch": {
+       "f1": 0.582,
+       "pa": 0.7031,
+       "ua": 0.4965,
+       "n": 124605,
+       "ref_ha": 3525.8
+      }
+     }
+    }
+   },
+   "1990": {
+    "series": {
+     "f1": 0.7276,
+     "pa": 0.7942,
+     "ua": 0.6712,
+     "n": 128393,
+     "ref_ha": 3798.4
+    },
+    "single_epoch": {
+     "f1": 0.6397,
+     "pa": 0.775,
+     "ua": 0.5446,
+     "n": 128393,
+     "ref_ha": 3798.4
+    },
+    "by_clear_observations": {
+     "10-max": {
+      "share_of_area": 1.0,
+      "series": {
+       "f1": 0.7276,
+       "pa": 0.7942,
+       "ua": 0.6712,
+       "n": 128387,
+       "ref_ha": 3798.4
+      },
+      "single_epoch": {
+       "f1": 0.6397,
+       "pa": 0.775,
+       "ua": 0.5446,
+       "n": 128387,
+       "ref_ha": 3798.4
+      }
+     }
+    }
+   },
+   "1995": {
+    "series": {
+     "f1": 0.7489,
+     "pa": 0.8185,
+     "ua": 0.6902,
+     "n": 128393,
+     "ref_ha": 3963.3
+    },
+    "single_epoch": {
+     "f1": 0.6197,
+     "pa": 0.7208,
+     "ua": 0.5435,
+     "n": 128393,
+     "ref_ha": 3963.3
+    },
+    "by_clear_observations": {
+     "10-max": {
+      "share_of_area": 0.9998,
+      "series": {
+       "f1": 0.7489,
+       "pa": 0.8185,
+       "ua": 0.6902,
+       "n": 128370,
+       "ref_ha": 3962.9
+      },
+      "single_epoch": {
+       "f1": 0.6197,
+       "pa": 0.7208,
+       "ua": 0.5435,
+       "n": 128370,
+       "ref_ha": 3962.9
+      }
+     }
+    }
+   },
+   "2000": {
+    "series": {
+     "f1": 0.7651,
+     "pa": 0.8329,
+     "ua": 0.7076,
+     "n": 128393,
+     "ref_ha": 4140.4
+    },
+    "single_epoch": {
+     "f1": 0.7039,
+     "pa": 0.7218,
+     "ua": 0.6868,
+     "n": 128393,
+     "ref_ha": 4140.4
+    },
+    "by_clear_observations": {
+     "6-9": {
+      "share_of_area": 0.0649,
+      "series": {
+       "f1": 0.8183,
+       "pa": 0.957,
+       "ua": 0.7147,
+       "n": 8332,
+       "ref_ha": 259.4
+      },
+      "single_epoch": {
+       "f1": 0.8032,
+       "pa": 0.89,
+       "ua": 0.7318,
+       "n": 8332,
+       "ref_ha": 259.4
+      }
+     },
+     "10-max": {
+      "share_of_area": 0.9351,
+      "series": {
+       "f1": 0.7613,
+       "pa": 0.8246,
+       "ua": 0.707,
+       "n": 120061,
+       "ref_ha": 3881.0
+      },
+      "single_epoch": {
+       "f1": 0.6966,
+       "pa": 0.7105,
+       "ua": 0.6833,
+       "n": 120061,
+       "ref_ha": 3881.0
+      }
+     }
+    }
+   },
+   "2005": {
+    "series": {
+     "f1": 0.7796,
+     "pa": 0.8383,
+     "ua": 0.7285,
+     "n": 128393,
+     "ref_ha": 4313.0
+    },
+    "single_epoch": {
+     "f1": 0.6844,
+     "pa": 0.6599,
+     "ua": 0.7109,
+     "n": 128393,
+     "ref_ha": 4313.0
+    },
+    "by_clear_observations": {
+     "10-max": {
+      "share_of_area": 1.0,
+      "series": {
+       "f1": 0.7796,
+       "pa": 0.8383,
+       "ua": 0.7285,
+       "n": 128393,
+       "ref_ha": 4313.0
+      },
+      "single_epoch": {
+       "f1": 0.6844,
+       "pa": 0.6599,
+       "ua": 0.7109,
+       "n": 128393,
+       "ref_ha": 4313.0
+      }
+     }
+    }
+   },
+   "2010": {
+    "series": {
+     "f1": 0.8012,
+     "pa": 0.857,
+     "ua": 0.7523,
+     "n": 128393,
+     "ref_ha": 4514.5
+    },
+    "single_epoch": {
+     "f1": 0.7456,
+     "pa": 0.7706,
+     "ua": 0.7222,
+     "n": 128393,
+     "ref_ha": 4514.5
+    },
+    "by_clear_observations": {
+     "10-max": {
+      "share_of_area": 1.0,
+      "series": {
+       "f1": 0.8012,
+       "pa": 0.857,
+       "ua": 0.7523,
+       "n": 128393,
+       "ref_ha": 4514.5
+      },
+      "single_epoch": {
+       "f1": 0.7456,
+       "pa": 0.7706,
+       "ua": 0.7222,
+       "n": 128393,
+       "ref_ha": 4514.5
+      }
+     }
+    }
+   },
+   "2015": {
+    "series": {
+     "f1": 0.832,
+     "pa": 0.8846,
+     "ua": 0.7853,
+     "n": 128393,
+     "ref_ha": 4777.4
+    },
+    "single_epoch": {
+     "f1": 0.8145,
+     "pa": 0.8081,
+     "ua": 0.821,
+     "n": 128393,
+     "ref_ha": 4777.4
+    },
+    "by_clear_observations": {
+     "10-max": {
+      "share_of_area": 0.9982,
+      "series": {
+       "f1": 0.832,
+       "pa": 0.8847,
+       "ua": 0.7853,
+       "n": 128157,
+       "ref_ha": 4775.0
+      },
+      "single_epoch": {
+       "f1": 0.8145,
+       "pa": 0.8081,
+       "ua": 0.821,
+       "n": 128157,
+       "ref_ha": 4775.0
+      }
+     }
+    }
+   }
+  },
+  "bdot10k_2025": {
+   "evaluated_ha": 11467.7,
+   "series_ha": 5665.7,
+   "reference_ha": 3118.9,
+   "ratio": 1.817,
+   "surplus_ha": 2623.7,
+   "missed_ha": 76.9,
+   "surplus_by_reference_subpixels": {
+    "0": 1799.4,
+    "1": 185.8,
+    "2": 169.6,
+    "3": 287.1,
+    "4": 181.8
+   },
+   "surplus_edge_ha": 743.4,
+   "surplus_interior_ha": 1880.3,
+   "series_edge_share": 0.1636,
+   "eroded_series_ha": 4738.9,
+   "eroded_ratio": 1.519,
+   "eroded_f1": 0.7276,
+   "series_f1": 0.6926,
+   "surplus_area_by_bdot_class_ha": {
+    "PTGN": 1.3,
+    "PTKM": 32.0,
+    "PTLZ": 374.9,
+    "PTNZ": 173.1,
+    "PTPL": 29.4,
+    "PTRK": 1.3,
+    "PTSO": 8.3,
+    "PTTR": 1468.9,
+    "PTUT": 334.3,
+    "PTWP": 19.9,
+    "PTWZ": 6.9,
+    "PTZB": 173.5
+   },
+   "surplus_area_by_bdot_class_pct": {
+    "PTGN": 0.0,
+    "PTKM": 1.2,
+    "PTLZ": 14.3,
+    "PTNZ": 6.6,
+    "PTPL": 1.1,
+    "PTRK": 0.0,
+    "PTSO": 0.3,
+    "PTTR": 56.0,
+    "PTUT": 12.7,
+    "PTWP": 0.8,
+    "PTWZ": 0.3,
+    "PTZB": 6.6
+   }
+  }
+ },
+ "bydgoszcz": {
+  "software": "landcoverrewind 1.5.1",
+  "area_km2": 175.81,
+  "clear_observations": {
+   "1985": {
+    "median": 10.0,
+    "p5": 7.0,
+    "p95": 12.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0004,
+    "days_found": 79,
+    "days_with_data": 79,
+    "scenes": 79
+   },
+   "1990": {
+    "median": 9.0,
+    "p5": 6.0,
+    "p95": 15.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0277,
+    "days_found": 86,
+    "days_with_data": 86,
+    "scenes": 86
+   },
+   "1995": {
+    "median": 9.0,
+    "p5": 5.0,
+    "p95": 13.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0701,
+    "days_found": 74,
+    "days_with_data": 74,
+    "scenes": 74
+   },
+   "2000": {
+    "median": 10.0,
+    "p5": 6.0,
+    "p95": 17.0,
+    "share_le2": 0.0001,
+    "share_le5": 0.016,
+    "days_found": 126,
+    "days_with_data": 126,
+    "scenes": 126
+   },
+   "2005": {
+    "median": 17.0,
+    "p5": 12.0,
+    "p95": 24.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0001,
+    "days_found": 125,
+    "days_with_data": 125,
+    "scenes": 125
+   },
+   "2010": {
+    "median": 24.0,
+    "p5": 16.0,
+    "p95": 32.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0,
+    "days_found": 154,
+    "days_with_data": 154,
+    "scenes": 154
+   },
+   "2015": {
+    "median": 9.0,
+    "p5": 6.0,
+    "p95": 19.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0172,
+    "days_found": 80,
+    "days_with_data": 80,
+    "scenes": 80
+   },
+   "2020": {
+    "median": 5.0,
+    "p5": 3.0,
+    "p95": 13.0,
+    "share_le2": 0.0,
+    "share_le5": 0.5164,
+    "days_found": 80,
+    "days_with_data": 80,
+    "scenes": 80
+   },
+   "2025": {
+    "median": 15.0,
+    "p5": 10.0,
+    "p95": 27.0,
+    "share_le2": 0.0,
+    "share_le5": 0.0007,
+    "days_found": 191,
+    "days_with_data": 191,
+    "scenes": 191
+   }
+  },
+  "wsf_evolution": {
+   "1985": {
+    "series": {
+     "f1": 0.7209,
+     "pa": 0.7912,
+     "ua": 0.6621,
+     "n": 195349,
+     "ref_ha": 5158.0
+    },
+    "single_epoch": {
+     "f1": 0.6262,
+     "pa": 0.8013,
+     "ua": 0.5139,
+     "n": 195349,
+     "ref_ha": 5158.0
+    },
+    "by_clear_observations": {
+     "6-9": {
+      "share_of_area": 0.4828,
+      "series": {
+       "f1": 0.7676,
+       "pa": 0.8449,
+       "ua": 0.7032,
+       "n": 94310,
+       "ref_ha": 2801.5
+      },
+      "single_epoch": {
+       "f1": 0.7056,
+       "pa": 0.8541,
+       "ua": 0.6011,
+       "n": 94310,
+       "ref_ha": 2801.5
+      }
+     },
+     "10-max": {
+      "share_of_area": 0.5168,
+      "series": {
+       "f1": 0.665,
+       "pa": 0.7271,
+       "ua": 0.6126,
+       "n": 100956,
+       "ref_ha": 2354.0
+      },
+      "single_epoch": {
+       "f1": 0.5422,
+       "pa": 0.7386,
+       "ua": 0.4283,
+       "n": 100956,
+       "ref_ha": 2354.0
+      }
+     }
+    }
+   },
+   "1990": {
+    "series": {
+     "f1": 0.7618,
+     "pa": 0.8852,
+     "ua": 0.6686,
+     "n": 195349,
+     "ref_ha": 5414.0
+    },
+    "single_epoch": {
+     "f1": 0.6768,
+     "pa": 0.8619,
+     "ua": 0.5571,
+     "n": 195349,
+     "ref_ha": 5414.0
+    },
+    "by_clear_observations": {
+     "3-5": {
+      "share_of_area": 0.0277,
+      "series": {
+       "f1": 0.8338,
+       "pa": 0.9506,
+       "ua": 0.7426,
+       "n": 5404,
+       "ref_ha": 92.9
+      },
+      "single_epoch": {
+       "f1": 0.7258,
+       "pa": 0.9322,
+       "ua": 0.5942,
+       "n": 5404,
+       "ref_ha": 92.9
+      }
+     },
+     "6-9": {
+      "share_of_area": 0.553,
+      "series": {
+       "f1": 0.7876,
+       "pa": 0.9385,
+       "ua": 0.6785,
+       "n": 108021,
+       "ref_ha": 2955.2
+      },
+      "single_epoch": {
+       "f1": 0.7123,
+       "pa": 0.9262,
+       "ua": 0.5787,
+       "n": 108021,
+       "ref_ha": 2955.2
+      }
+     },
+     "10-max": {
+      "share_of_area": 0.4194,
+      "series": {
+       "f1": 0.7249,
+       "pa": 0.8161,
+       "ua": 0.652,
+       "n": 81924,
+       "ref_ha": 2366.0
+      },
+      "single_epoch": {
+       "f1": 0.6282,
+       "pa": 0.7787,
+       "ua": 0.5265,
+       "n": 81924,
+       "ref_ha": 2366.0
+      }
+     }
+    }
+   },
+   "1995": {
+    "series": {
+     "f1": 0.7872,
+     "pa": 0.9227,
+     "ua": 0.6864,
+     "n": 195349,
+     "ref_ha": 5627.0
+    },
+    "single_epoch": {
+     "f1": 0.6861,
+     "pa": 0.8568,
+     "ua": 0.5721,
+     "n": 195349,
+     "ref_ha": 5627.0
+    },
+    "by_clear_observations": {
+     "3-5": {
+      "share_of_area": 0.0701,
+      "series": {
+       "f1": 0.6835,
+       "pa": 0.8868,
+       "ua": 0.556,
+       "n": 13697,
+       "ref_ha": 169.4
+      },
+      "single_epoch": {
+       "f1": 0.4608,
+       "pa": 0.8236,
+       "ua": 0.3199,
+       "n": 13697,
+       "ref_ha": 169.4
+      }
+     },
+     "6-9": {
+      "share_of_area": 0.4506,
+      "series": {
+       "f1": 0.831,
+       "pa": 0.9469,
+       "ua": 0.7404,
+       "n": 88024,
+       "ref_ha": 3150.6
+      },
+      "single_epoch": {
+       "f1": 0.7603,
+       "pa": 0.9008,
+       "ua": 0.6577,
+       "n": 88024,
+       "ref_ha": 3150.6
+      }
+     },
+     "10-max": {
+      "share_of_area": 0.4793,
+      "series": {
+       "f1": 0.739,
+       "pa": 0.8923,
+       "ua": 0.6306,
+       "n": 93628,
+       "ref_ha": 2307.0
+      },
+      "single_epoch": {
+       "f1": 0.6163,
+       "pa": 0.7992,
+       "ua": 0.5015,
+       "n": 93628,
+       "ref_ha": 2307.0
+      }
+     }
+    }
+   },
+   "2000": {
+    "series": {
+     "f1": 0.8034,
+     "pa": 0.9276,
+     "ua": 0.7085,
+     "n": 195349,
+     "ref_ha": 5866.3
+    },
+    "single_epoch": {
+     "f1": 0.7484,
+     "pa": 0.7737,
+     "ua": 0.7247,
+     "n": 195349,
+     "ref_ha": 5866.3
+    },
+    "by_clear_observations": {
+     "3-5": {
+      "share_of_area": 0.0159,
+      "series": {
+       "f1": 0.8472,
+       "pa": 0.9586,
+       "ua": 0.759,
+       "n": 3110,
+       "ref_ha": 63.0
+      },
+      "single_epoch": {
+       "f1": 0.8275,
+       "pa": 0.8843,
+       "ua": 0.7776,
+       "n": 3110,
+       "ref_ha": 63.0
+      }
+     },
+     "6-9": {
+      "share_of_area": 0.3857,
+      "series": {
+       "f1": 0.8079,
+       "pa": 0.9658,
+       "ua": 0.6943,
+       "n": 75349,
+       "ref_ha": 2092.2
+      },
+      "single_epoch": {
+       "f1": 0.7961,
+       "pa": 0.842,
+       "ua": 0.7549,
+       "n": 75349,
+       "ref_ha": 2092.2
+      }
+     },
+     "10-max": {
+      "share_of_area": 0.5983,
+      "series": {
+       "f1": 0.8,
+       "pa": 0.9055,
+       "ua": 0.7165,
+       "n": 116878,
+       "ref_ha": 3710.6
+      },
+      "single_epoch": {
+       "f1": 0.7192,
+       "pa": 0.7335,
+       "ua": 0.7056,
+       "n": 116878,
+       "ref_ha": 3710.6
+      }
+     }
+    }
+   },
+   "2005": {
+    "series": {
+     "f1": 0.8164,
+     "pa": 0.9318,
+     "ua": 0.7264,
+     "n": 195349,
+     "ref_ha": 6063.8
+    },
+    "single_epoch": {
+     "f1": 0.7687,
+     "pa": 0.7982,
+     "ua": 0.7412,
+     "n": 195349,
+     "ref_ha": 6063.8
+    },
+    "by_clear_observations": {
+     "10-max": {
+      "share_of_area": 0.9972,
+      "series": {
+       "f1": 0.8166,
+       "pa": 0.9318,
+       "ua": 0.7268,
+       "n": 194810,
+       "ref_ha": 6048.2
+      },
+      "single_epoch": {
+       "f1": 0.7691,
+       "pa": 0.7984,
+       "ua": 0.7419,
+       "n": 194810,
+       "ref_ha": 6048.2
+      }
+     }
+    }
+   },
+   "2010": {
+    "series": {
+     "f1": 0.8282,
+     "pa": 0.94,
+     "ua": 0.7401,
+     "n": 195349,
+     "ref_ha": 6269.3
+    },
+    "single_epoch": {
+     "f1": 0.8031,
+     "pa": 0.8574,
+     "ua": 0.7552,
+     "n": 195349,
+     "ref_ha": 6269.3
+    },
+    "by_clear_observations": {
+     "10-max": {
+      "share_of_area": 1.0,
+      "series": {
+       "f1": 0.8282,
+       "pa": 0.94,
+       "ua": 0.7402,
+       "n": 195343,
+       "ref_ha": 6269.3
+      },
+      "single_epoch": {
+       "f1": 0.8031,
+       "pa": 0.8574,
+       "ua": 0.7553,
+       "n": 195343,
+       "ref_ha": 6269.3
+      }
+     }
+    }
+   },
+   "2015": {
+    "series": {
+     "f1": 0.8472,
+     "pa": 0.96,
+     "ua": 0.7582,
+     "n": 195349,
+     "ref_ha": 6515.4
+    },
+    "single_epoch": {
+     "f1": 0.8545,
+     "pa": 0.8944,
+     "ua": 0.818,
+     "n": 195349,
+     "ref_ha": 6515.4
+    },
+    "by_clear_observations": {
+     "3-5": {
+      "share_of_area": 0.0172,
+      "series": {
+       "f1": 0.9133,
+       "pa": 0.9814,
+       "ua": 0.854,
+       "n": 3366,
+       "ref_ha": 82.1
+      },
+      "single_epoch": {
+       "f1": 0.871,
+       "pa": 0.9068,
+       "ua": 0.8379,
+       "n": 3366,
+       "ref_ha": 82.1
+      }
+     },
+     "6-9": {
+      "share_of_area": 0.5412,
+      "series": {
+       "f1": 0.7983,
+       "pa": 0.9488,
+       "ua": 0.689,
+       "n": 105725,
+       "ref_ha": 2605.0
+      },
+      "single_epoch": {
+       "f1": 0.7966,
+       "pa": 0.8837,
+       "ua": 0.7251,
+       "n": 105725,
+       "ref_ha": 2605.0
+      }
+     },
+     "10-max": {
+      "share_of_area": 0.4415,
+      "series": {
+       "f1": 0.882,
+       "pa": 0.9672,
+       "ua": 0.8105,
+       "n": 86256,
+       "ref_ha": 3828.2
+      },
+      "single_epoch": {
+       "f1": 0.8977,
+       "pa": 0.9014,
+       "ua": 0.894,
+       "n": 86256,
+       "ref_ha": 3828.2
+      }
+     }
+    }
+   }
+  },
+  "bdot10k_2025": {
+   "evaluated_ha": 17452.3,
+   "series_ha": 8547.9,
+   "reference_ha": 5232.8,
+   "ratio": 1.634,
+   "surplus_ha": 3486.9,
+   "missed_ha": 171.7,
+   "surplus_by_reference_subpixels": {
+    "0": 2305.6,
+    "1": 273.1,
+    "2": 242.1,
+    "3": 398.2,
+    "4": 267.8
+   },
+   "surplus_edge_ha": 1069.6,
+   "surplus_interior_ha": 2417.2,
+   "series_edge_share": 0.1612,
+   "eroded_series_ha": 7169.9,
+   "eroded_ratio": 1.37,
+   "eroded_f1": 0.7664,
+   "series_f1": 0.7345,
+   "surplus_area_by_bdot_class_ha": {
+    "PTGN": 20.2,
+    "PTKM": 71.3,
+    "PTLZ": 533.5,
+    "PTNZ": 212.0,
+    "PTPL": 34.1,
+    "PTRK": 3.3,
+    "PTSO": 18.6,
+    "PTTR": 1830.1,
+    "PTUT": 460.1,
+    "PTWP": 73.2,
+    "PTWZ": 0.0,
+    "PTZB": 230.5
+   },
+   "surplus_area_by_bdot_class_pct": {
+    "PTGN": 0.6,
+    "PTKM": 2.0,
+    "PTLZ": 15.3,
+    "PTNZ": 6.1,
+    "PTPL": 1.0,
+    "PTRK": 0.1,
+    "PTSO": 0.5,
+    "PTTR": 52.5,
+    "PTUT": 13.2,
+    "PTWP": 2.1,
+    "PTWZ": 0.0,
+    "PTZB": 6.6
+   }
+  }
+ }
+}
