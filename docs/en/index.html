@@ -250,13 +250,13 @@ main a{overflow-wrap:anywhere}
 <div class="wrap hero-grid">
 <div>
 <h1>Half a century of built-up land in Toruń and Bydgoszcz reconstructed from the Landsat satellite archive</h1>
-<p class="lead">Using satellite images from the last fifty years, we reconstructed how built-up land grew in Toruń and Bydgoszcz and how the cities spread into the surrounding fields. A free app lets you do the same for any town, without creating an account.</p>
+<p class="lead">Using satellite images from the last fifty years, we reconstructed how built-up land grew in Toruń and Bydgoszcz and how the cities spread into the surrounding fields. A free app lets you do the same for any town, without creating an account. You get the result straight away as a GeoPackage file with land cover polygons, ready to open in QGIS.</p>
 <div class="cta badges">
 <a class="btn-main" href="https://doi.org/10.5281/zenodo.24332551" target="_blank" rel="noopener">Download the Land Cover Rewind app</a>
 <a class="btn-ghost" href="#aplikacja">How to run it</a>
 <a class="tekst" href="#proces">See the method in animations</a>
 </div>
-<ul class="fakty"><li><b>11</b> map epochs, 1975–2025</li><li><b>31</b> figures with descriptions, 25 more in the atlas</li><li><b>100</b> references</li><li>MIT code, data with a DOI</li></ul>
+<ul class="fakty"><li><b>11</b> map epochs, 1975–2025</li><li><b>31</b> figures with descriptions, 25 more in the atlas</li><li><b>100</b> references</li><li>results straight in <b>GPKG</b></li><li>MIT code, data with a DOI</li></ul>
 </div>
 <div>
 <figure class="arkusz"><img id="hframe" src="../assets/anim/klatki/built_2025.jpg" width="1320" height="726" alt="Built-up map of Toruń (a) and Bydgoszcz (b), epoch 2025" fetchpriority="high"></figure>
@@ -271,7 +271,7 @@ main a{overflow-wrap:anywhere}
 <div>
 <p class="wer">version 1.5.0, free, MIT code</p>
 <h2>Land Cover Rewind: a built-up map of your town since 1985</h2>
-<ul class="zalety"><li>No Google account and no programming: on Windows the run_windows.bat file is enough.</li><li>Draw an area on the map or load a GPKG, GeoJSON or SHP file.</li><li>A small area (a few km²) and two years usually compute in about a minute.</li><li>You get GeoTIFF maps, CSV tables, GIF animations and a chart.</li></ul>
+<ul class="zalety"><li><b>You get a GeoPackage (GPKG) file straight away</b>: land cover as polygons, one layer per year, with areas in hectares. Open it in QGIS without vectorising any rasters.</li><li>No Google account and no programming: on Windows the run_windows.bat file is enough.</li><li>Draw an area on the map or load a GPKG, GeoJSON or SHP file.</li><li>A small area (a few km²) and two years usually compute in about a minute.</li><li>Besides the GPKG you get GeoTIFF maps, CSV tables, GIF animations and a chart.</li></ul>
 <div class="cta">
 <a class="btn-main" href="https://doi.org/10.5281/zenodo.24332551" target="_blank" rel="noopener">Download from Zenodo (ZIP)</a>
 <a class="btn-ghost" href="https://github.com/gorniakgrzegorz/urban-sprawl-tor-byd-random-forest/raw/main/qgis_plugin/land_cover_rewind-1.1.4.zip">QGIS plugin (ZIP)</a>
@@ -419,7 +419,7 @@ main a{overflow-wrap:anywhere}
 <li>The app searches Landsat scenes in a three-year window around each epoch 1985–2025, masks clouds (QA_PIXEL), harmonises TM and ETM+ to OLI<sup class="nr"><a href="#ref-10_1016_j_rse_2015_12_024" class="cyt" title="Roy, D.P., Kovalskyy, V., Zhang, H.K., Vermote, E.F., Yan, L., Kumar, S.S., Egorov, A., 2016. Characterization of Landsat-7 to Landsat-8 reflective wavelength and norm…">68</a></sup> and computes 19 features (the model uses 18; the NDVI amplitude is left out).</li>
 <li>The Random Forest model (300 trees, 4 features per split) gives the built-up probability and a four-class map.</li>
 <li>The extent mask M (30 m pixels with at least 5 of 9 built-up 10 m pixels in IO LULC 2017 or 2023) and accumulation produce a monotonic series (threshold p ≥ 0.65); maps, GIF animations, landscape metrics and growth forms follow.</li>
-<li>From version 1.5.0 the four-class maps are also written as vector data: the file <code>land_cover_4class.gpkg</code> with one layer per epoch. Each polygon is one connected patch of pixels of a single class with its area in hectares. Outlines follow the edges of 30 m pixels, without smoothing, so class areas equal the raster areas.</li></ol>
+<li><b>Vector output straight away.</b> From version 1.5.0 the four-class maps are also written as vector data: the file <code>land_cover_4class.gpkg</code> with one layer per epoch. Each polygon is one connected patch of pixels of a single class with its area in hectares. Outlines follow the edges of 30 m pixels, without smoothing, so class areas equal the raster areas.</li></ol>
 <p><b>The pretrained model</b> <code>rf_pretrained_2025</code> was trained on the project’s 2025 maps (Toruń and Bydgoszcz) and on features computed by the app code. The four-class model transferred from one city to the other kept an accuracy of Toruń → Bydgoszcz: 87.7%, Bydgoszcz → Toruń: 88.4%. <b>The local model</b> is trained in the user’s area on IO LULC 2023 labels.</p></div>
 <div class="box"><h3>How to run it (Windows, no programming)</h3>
 <ol>

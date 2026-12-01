@@ -249,13 +249,13 @@ main a{overflow-wrap:anywhere}
 <div class="wrap hero-grid">
 <div>
 <h1>Pół wieku zabudowy Torunia i Bydgoszczy odtworzone z archiwum satelitów Landsat</h1>
-<p class="lead">Na podstawie zdjęć satelitarnych z ostatnich pięćdziesięciu lat odtworzyliśmy, jak rosła zabudowa Torunia i Bydgoszczy i jak miasta rozlewały się na okoliczne pola. Bezpłatna aplikacja pozwala zrobić to samo dla dowolnej miejscowości, bez zakładania konta.</p>
+<p class="lead">Na podstawie zdjęć satelitarnych z ostatnich pięćdziesięciu lat odtworzyliśmy, jak rosła zabudowa Torunia i Bydgoszczy i jak miasta rozlewały się na okoliczne pola. Bezpłatna aplikacja pozwala zrobić to samo dla dowolnej miejscowości, bez zakładania konta. Wynik dostajesz od razu jako plik GeoPackage z poligonami pokrycia terenu, gotowy do otwarcia w QGIS.</p>
 <div class="cta badges">
 <a class="btn-main" href="https://doi.org/10.5281/zenodo.24332551" target="_blank" rel="noopener">Pobierz aplikację Land Cover Rewind</a>
 <a class="btn-ghost" href="#aplikacja">Jak ją uruchomić</a>
 <a class="tekst" href="#proces">Zobacz metodę w animacjach</a>
 </div>
-<ul class="fakty"><li><b>11</b> epok map, 1975–2025</li><li><b>56</b> rycin z opisami</li><li><b>100</b> pozycji bibliografii</li><li>kod MIT, dane z DOI</li></ul>
+<ul class="fakty"><li><b>11</b> epok map, 1975–2025</li><li><b>56</b> rycin z opisami</li><li><b>100</b> pozycji bibliografii</li><li>wynik od razu w <b>GPKG</b></li><li>kod MIT, dane z DOI</li></ul>
 </div>
 <div>
 <figure class="arkusz"><img id="hframe" src="assets/anim/klatki/built_2025.jpg" width="1320" height="726" alt="Mapa zabudowy Torunia (a) i Bydgoszczy (b), epoka 2025" fetchpriority="high"></figure>
@@ -270,7 +270,7 @@ main a{overflow-wrap:anywhere}
 <div>
 <p class="wer">wersja 1.5.0, bezpłatna, kod MIT</p>
 <h2>Land Cover Rewind: mapa zabudowy Twojej miejscowości od 1985 r.</h2>
-<ul class="zalety"><li>Bez konta Google i bez programowania: w systemie Windows wystarczy plik run_windows.bat.</li><li>Rysujesz obszar na mapie albo wczytujesz plik GPKG, GeoJSON lub SHP.</li><li>Mały obszar (kilka km²) i dwa lata liczą się zwykle w około minutę.</li><li>Dostajesz mapy GeoTIFF, tabele CSV, animacje GIF i wykres.</li></ul>
+<ul class="zalety"><li><b>Od razu dostajesz plik GeoPackage (GPKG)</b>: pokrycie terenu jako poligony, osobna warstwa dla każdego roku, z powierzchnią w hektarach. Otwierasz go w QGIS bez wektoryzowania rastrów.</li><li>Bez konta Google i bez programowania: w systemie Windows wystarczy plik run_windows.bat.</li><li>Rysujesz obszar na mapie albo wczytujesz plik GPKG, GeoJSON lub SHP.</li><li>Mały obszar (kilka km²) i dwa lata liczą się zwykle w około minutę.</li><li>Oprócz GPKG dostajesz mapy GeoTIFF, tabele CSV, animacje GIF i wykres.</li></ul>
 <div class="cta">
 <a class="btn-main" href="https://doi.org/10.5281/zenodo.24332551" target="_blank" rel="noopener">Pobierz z Zenodo (ZIP)</a>
 <a class="btn-ghost" href="https://github.com/gorniakgrzegorz/urban-sprawl-tor-byd-random-forest/raw/main/qgis_plugin/land_cover_rewind-1.1.4.zip">Wtyczka QGIS (ZIP)</a>
@@ -425,7 +425,7 @@ main a{overflow-wrap:anywhere}
 <li>Aplikacja wyszukuje sceny Landsat z okna trzech lat wokół każdej epoki 1985–2025, maskuje chmury (QA_PIXEL), harmonizuje TM i ETM+ do OLI<sup class="nr"><a href="#ref-10_1016_j_rse_2015_12_024" class="cyt" title="Roy, D.P., Kovalskyy, V., Zhang, H.K., Vermote, E.F., Yan, L., Kumar, S.S., Egorov, A., 2016. Characterization of Landsat-7 to Landsat-8 reflective wavelength and norm…">68</a></sup> i liczy 19 cech (model używa 18; amplitudę NDVI pominięto).</li>
 <li>Model Random Forest (300 drzew, 4 cechy na podział) daje prawdopodobieństwo zabudowy i mapę czterech klas.</li>
 <li>Maska zasięgu M (piksele 30 m z co najmniej 5 z 9 pikseli zabudowy 10 m w IO LULC 2017 lub 2023) i kumulacja tworzą serię monotoniczną (próg p ≥ 0,65); dalej powstają mapy, animacje GIF, wskaźniki krajobrazowe i formy przyrostu.</li>
-<li>Od wersji 1.5.0 mapy czterech klas są zapisywane także jako wektor: plik <code>land_cover_4class.gpkg</code> z osobną warstwą dla każdej epoki. Każdy poligon to jeden spójny płat pikseli jednej klasy z powierzchnią w hektarach. Granice biegną po krawędziach pikseli 30&nbsp;m, bez wygładzania, więc powierzchnie klas są równe powierzchniom z rastra.</li></ol>
+<li><b>Wynik wektorowy od razu.</b> Od wersji 1.5.0 mapy czterech klas są zapisywane także jako wektor: plik <code>land_cover_4class.gpkg</code> z osobną warstwą dla każdej epoki. Każdy poligon to jeden spójny płat pikseli jednej klasy z powierzchnią w hektarach. Granice biegną po krawędziach pikseli 30&nbsp;m, bez wygładzania, więc powierzchnie klas są równe powierzchniom z rastra.</li></ol>
 <p><b>Model gotowy</b> <code>rf_pretrained_2025</code> uczono na mapach 2025 projektu (Toruń i Bydgoszcz) i cechach liczonych kodem aplikacji. Model czteroklasowy przeniesiony z jednego miasta do drugiego zachował trafność Toruń → Bydgoszcz: 87,7%, Bydgoszcz → Toruń: 88,4%. <b>Model lokalny</b> uczy się w obszarze użytkownika na etykietach IO LULC 2023.</p></div>
 <div class="box"><h3>Jak uruchomić (Windows, bez programowania)</h3>
 <ol>
