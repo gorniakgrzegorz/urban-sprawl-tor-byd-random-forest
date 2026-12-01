@@ -82,8 +82,11 @@ def wsf_on_grid(s, wsf_dir):
     return dst
 
 
-def wsf(s, wsf_dir):
-    w = wsf_on_grid(s, wsf_dir); thr = s["meta"]["threshold"]; out = {}
+def wsf(s, wsf_dir, grid=None):
+    """grid: optional .npy with the WSF Evolution first-detection year already on the site grid (e.g. read from a Google Earth Engine asset)."""
+    w = np.load(grid) if grid and pathlib.Path(grid).exists() else wsf_on_grid(s, wsf_dir)
+    assert w.shape == s["shape"], ("WSF grid shape", w.shape, s["shape"])
+    thr = s["meta"]["threshold"]; out = {}
     for t in [e for e in EP if e <= 2015 and e in s["B"]]:
         ref = (w > 0) & (w <= t); a = s["area"]
         raw = np.nan_to_num(s["P"][t], nan=0) >= thr
@@ -169,15 +172,18 @@ def sample(folder, out, t0=1990, t1=2015, n=600, min_n=100, seed=42):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True); ap.add_argument("--sites", nargs="+", required=True)
-    ap.add_argument("--wsf"); ap.add_argument("--bdot"); ap.add_argument("--out", default="review_checks.json")
+    ap.add_argument("--wsf"); ap.add_argument("--bdot")
+    ap.add_argument("--wsf-grid", help="folder with <site>_wsf.npy: WSF Evolution on the site grid (takes precedence over --wsf)"); ap.add_argument("--out", default="review_checks.json")
     ap.add_argument("--samples", help="folder for the photointerpretation samples of the 1990-2015 change map")
     a = ap.parse_args()
     res = {}
     for site in a.sites:
         s = load_run(pathlib.Path(a.runs) / site)
         r = dict(software=s["meta"]["software"], area_km2=s["meta"]["area_km2"], clear_observations=obs(s))
-        if a.wsf:
-            r["wsf_evolution"] = wsf(s, a.wsf)
+        g = pathlib.Path(a.wsf_grid) / f"{site}_wsf.npy" if a.wsf_grid else None
+        if a.wsf or (g is not None and g.exists()):
+            r["wsf_evolution"] = wsf(s, a.wsf, g)
+            r["wsf_source"] = "grid file " + g.name if g is not None and g.exists() else "DLR tiles"
         if a.bdot and site in COUNTIES:
             r["bdot10k_2025"] = bdot(site, s, a.bdot)
         if a.samples:
