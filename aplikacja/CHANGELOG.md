@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 (2026-12-01)
+- New output `land_cover_4class.gpkg`: the four-class land cover maps as homogeneous polygons, one layer `land_cover_<epoch>` per epoch. Each polygon is one connected patch of pixels of a single class (4-connectivity), with the fields `epoch`, `class`, `name_en`, `name_pl`, `area_ha`; outlines follow pixel edges, so class areas equal the raster areas; no smoothing and no minimum mapping unit. Written by default by the app, the command line (`--no-vector` skips it) and `pipeline.run(vector_output=True)`, and added to `results.zip`.
+- New module `vector` (API and `python -m landcoverrewind.vector --results DIR`): vectorises the `land_cover_4class_<epoch>.tif` rasters of a finished run.
+- The rasters, tables and figures are unchanged from version 1.4.0.
+
 ## 1.4.0 (2026-11-20)
 - New module `accuracy` (API and `python -m landcoverrewind.accuracy`): stratified random sample of map classes of a state map (built-up, non-built-up) or a change map between two epochs (stable non-built-up, stable built-up, new built-up), with a minimum sample size per class; export to GPKG or CSV with an empty `ref` field for photointerpretation in QGIS; stratified estimators of overall, user's and producer's accuracy and of error-adjusted class areas with 95% confidence intervals (Olofsson et al. 2014); sample-size formula for a target standard error of overall accuracy.
 - `accuracy.multiscale_agreement`: agreement of two binary maps in blocks of s x s pixels (pixel F1 to quantity agreement).

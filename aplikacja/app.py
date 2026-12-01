@@ -57,6 +57,7 @@ with st.sidebar:
     threshold = st.select_slider(T["thr"], options=[round(0.30 + 0.05 * i, 2) for i in range(12)], value=0.65,
                                  format_func=lambda v: num(v, 2), help=T["thr_help"])
     max_cloud = st.slider(T["cloud"], 20, 90, 70, 5, help=T["cloud_help"])
+    vector_output = st.checkbox(T["vector"], value=True, help=T["vector_help"])
     folder = st.text_input(T["folder"], "results", help=T["folder_help"])
     st.markdown("---")
     st.markdown(FOOTER, unsafe_allow_html=True)
@@ -121,6 +122,7 @@ elif len(epochs) == 1:
     st.caption(T["one_epoch"])
 
 STEPS = {"prepare": T["p_prepare"], "train": T["p_train"], "series": T["p_series"], "tables": T["p_tables"],
+         "land cover polygons": T["p_vector"],
          "figures": T["p_figures"], "done": T["p_done"]}
 
 
@@ -144,7 +146,8 @@ if st.button(T["run"], type="primary", disabled=(geom is None or not epochs)):
         bar.progress(float(u), text=f"{int(round(100 * u))}% · {describe(step)}")
 
     try:
-        r = pipeline.run(Geometry(geom, "EPSG:4326"), epochs, mode, threshold, folder, None, max_cloud, log, progress, lang=lang)
+        r = pipeline.run(Geometry(geom, "EPSG:4326"), epochs, mode, threshold, folder, None, max_cloud, log, progress, lang=lang,
+                         vector_output=vector_output)
         st.session_state["result"] = dict(out_dir=str(r["out_dir"]), table=r["table"], forms=r["forms"], skipped=r["skipped"])
         st.session_state["full"] = dict(B=r["B"], area=r["area"], geobox=r["geobox"], out_dir=r["out_dir"], geom=geom)
         st.session_state.pop("sdg", None)

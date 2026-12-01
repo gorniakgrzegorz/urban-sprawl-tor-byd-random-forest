@@ -8,7 +8,7 @@ import time
 import zipfile
 import numpy as np
 import rasterio
-from . import data, features, model, series, viz, population, EPOCHS, __version__
+from . import data, features, model, series, viz, population, vector, EPOCHS, __version__
 
 # IO LULC classes -> 1 built-up, 2 trees and forest, 3 water, 4 other
 IO_TO_4 = {1: 3, 2: 2, 4: 3, 5: 4, 7: 1, 8: 4, 11: 4}
@@ -62,18 +62,19 @@ def _versions():
 
 
 def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results", crs=None, max_cloud=70,
-        log=print, progress=None, lang="en", extent_years=(2017, 2023)):
+        log=print, progress=None, lang="en", extent_years=(2017, 2023), vector_output=True):
     """Reconstruct the built-up series and four-class maps for `geom` (odc.geo Geometry).
 
     mode: "pretrained" uses the 2025 pretrained model (trained on Toruń & Bydgoszcz); "local" trains on IO LULC 2023 labels in the area
     (the most recent IO LULC map in the catalogue).
     progress(fraction 0-1, step description) lets a user interface show a progress bar.
+    vector_output: also write the four-class maps as homogeneous polygons (land_cover_4class.gpkg, one layer per epoch).
     Returns a dict with the series B, four-class maps K4, probabilities P, extent mask M and tables.
     """
     mode = {"gotowy": "pretrained", "lokalny": "local"}.get(mode, mode)
     t0 = time.time()
     epochs = sorted(epochs or EPOCHS)
-    n_steps = len(epochs) + 4 + (1 if mode == "local" else 0)
+    n_steps = len(epochs) + 4 + (1 if mode == "local" else 0) + (1 if vector_output else 0)
     state = {"k": 0}
 
     def step(text):
@@ -147,6 +148,10 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
         nodata = area & np.isnan(P[t]) & ~B[t]
         write_tif(out / f"built_up_{t}.tif", np.where(area & ~nodata, B[t], 255), gb, "uint8", 255)
         write_tif(out / f"land_cover_4class_{t}.tif", np.where(area, K4[t], 0), gb, "uint8", 0)
+    vector_layers = {}
+    if vector_output:
+        step("land cover polygons")
+        vector_layers = vector.write_gpkg({t: K4[t] for t in B}, gb.affine, str(gb.crs), out / vector.FILE_NAME, area=area, log=log)
     fd = series.first_detection(B)
     # inside the area: first-detection epoch or 0 (never built-up); outside: -1 (no data)
     write_tif(out / "first_detection_epoch.tif", np.where(area, np.where(fd < 0, 0, fd), -1), gb, "int16", -1)
@@ -170,7 +175,7 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
                 runtime_s=round(time.time() - t0), skipped_epochs=[t for t in epochs if t not in P],
                 no_data_share_in_area={t: round(float((np.isnan(P[t]) & area).sum() / max(area.sum(), 1)), 4) for t in P},
                 grid=dict(transform=list(gb.affine)[:6], shape=list(gb.shape)),
-                io_lulc_items=dict(data.LAST_ITEMS), libraries=_versions(),
+                io_lulc_items=dict(data.LAST_ITEMS), libraries=_versions(), vector_layers=vector_layers,
                 source="Microsoft Planetary Computer (landsat-c2-l2, io-lulc-annual-v02)")
     (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     with zipfile.ZipFile(out / "results.zip", "w", zipfile.ZIP_DEFLATED) as z:

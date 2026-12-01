@@ -229,3 +229,91 @@ def test_multiscale_agreement():
     a[0, 0] = True; r[0, 1] = True  # one-pixel shift
     out = A.multiscale_agreement(a, r, sizes=(1, 3))
     assert out[1] == 0.0 and out[3] == 1.0 and out["area"] == 1.0
+
+
+def test_vector_polygons_are_homogeneous_patches():
+    from affine import Affine
+    from landcoverrewind import vector
+    a = np.array([[1, 1, 2, 0],
+                  [1, 2, 2, 0],
+                  [4, 4, 1, 3],
+                  [4, 2, 4, 3]], "uint8")
+    tr = Affine(30, 0, 500000, 0, -30, 6000000)
+    g = vector.polygons(a, tr, "EPSG:2180", epoch=2025)
+    assert list(g.columns) == ["epoch", "class", "name_en", "name_pl", "area_ha", "geometry"]
+    assert g.geometry.is_valid.all() and (g.geom_type == "Polygon").all() and (g["epoch"] == 2025).all()
+    # pixels that touch only by a corner are separate patches (4-connectivity); no-data pixels give no polygon
+    assert g["class"].value_counts().to_dict() == {1: 2, 2: 2, 3: 1, 4: 2}
+    # class areas equal the raster areas exactly: 0.09 ha per 30 m pixel
+    for c in (1, 2, 3, 4):
+        assert g.loc[g["class"] == c, "area_ha"].sum() == pytest.approx((a == c).sum() * 0.09)
+    assert g.geometry.area.sum() == pytest.approx((a != 0).sum() * 900)
+    assert g.loc[g["class"] == 2, "name_pl"].iloc[0] == "lasy i drzewa"
+    # polygons do not overlap and each covers pixels of its own class only
+    assert g.geometry.union_all().area == pytest.approx(g.geometry.area.sum())
+    for _, r in g.iterrows():
+        cols, rows = (~tr) * (r.geometry.representative_point().x, r.geometry.representative_point().y)
+        assert a[int(rows), int(cols)] == r["class"]
+
+
+def test_vector_gpkg_layers_area_mask_and_results_folder(tmp_path):
+    import geopandas as gpd
+    import pyogrio
+    import rasterio
+    from affine import Affine
+    from landcoverrewind import vector
+    tr = Affine(30, 0, 500000, 0, -30, 6000000)
+    k0 = np.full((5, 6), 4, "uint8"); k0[1:3, 2:4] = 2; k0[4, 5] = 3
+    k1 = k0.copy(); k1[1, 2:4] = 1
+    area = np.ones((5, 6), bool); area[:, 0] = False
+    layers = vector.write_gpkg({2000: k1, 1990: k0, 1985: np.zeros((5, 6), "uint8")}, tr, "EPSG:2180",
+                               tmp_path / "lc.gpkg", area=area, log=lambda *_: None)
+    assert list(layers) == ["land_cover_1990", "land_cover_2000"]          # the empty epoch is skipped
+    assert sorted(n for n, _ in pyogrio.list_layers(tmp_path / "lc.gpkg")) == sorted(layers)
+    g = gpd.read_file(tmp_path / "lc.gpkg", layer="land_cover_2000")
+    assert g.crs.to_epsg() == 2180 and len(g) == layers["land_cover_2000"]
+    assert g.geometry.area.sum() == pytest.approx(area.sum() * 900)         # column outside the area is left out
+    assert g.loc[g["class"] == 1, "area_ha"].sum() == pytest.approx(2 * 0.09)
+    hole = g.loc[g["class"] == 4].geometry.iloc[0]                           # 'other' surrounds the forest patch
+    assert len(hole.interiors) == 1
+    # the same polygons from the rasters of a finished run
+    for t, k in ((1990, k0), (2000, k1)):
+        with rasterio.open(tmp_path / f"land_cover_4class_{t}.tif", "w", driver="GTiff", height=5, width=6, count=1,
+                           dtype="uint8", crs="EPSG:2180", transform=tr, nodata=0) as d:
+            d.write(np.where(area, k, 0).astype("uint8"), 1)
+    again = vector.from_results(tmp_path, log=lambda *_: None)
+    assert again == layers and (tmp_path / vector.FILE_NAME).exists()
+    with pytest.raises(FileNotFoundError):
+        vector.from_results(tmp_path, epochs=[2010], log=lambda *_: None)
+
+
+def test_run_writes_land_cover_gpkg(tmp_path, monkeypatch):
+    """Whole run on synthetic features (no network): the polygons match the four-class rasters."""
+    import zipfile
+    import geopandas as gpd
+    import rasterio
+    from odc.geo.geom import box
+    from landcoverrewind import vector
+    rng = np.random.default_rng(1)
+
+    def fake_features(t, gb, log=print, max_cloud=70, **_):
+        return rng.random((len(features.NAMES), *gb.shape), dtype="float32"), {"epoch": t, "scenes": 1, "scene_ids": []}
+
+    def fake_mask(gb, log=print, **_):
+        M = np.zeros(gb.shape, bool); M[: gb.shape[0] // 2] = True
+        return M
+
+    monkeypatch.setattr(features, "epoch_features", fake_features)
+    monkeypatch.setattr(series, "extent_mask", fake_mask)
+    geom = box(18.60, 53.00, 18.62, 53.01, "EPSG:4326")
+    r = pipeline.run(geom, [1990, 2025], out_dir=tmp_path, crs="EPSG:2180", log=lambda *_: None)
+    assert vector.FILE_NAME in zipfile.ZipFile(tmp_path / "results.zip").namelist()
+    for t in (1990, 2025):
+        g = gpd.read_file(tmp_path / vector.FILE_NAME, layer=f"land_cover_{t}")
+        with rasterio.open(tmp_path / f"land_cover_4class_{t}.tif") as d:
+            k = d.read(1)
+        assert g.geometry.is_valid.all()
+        for c in (1, 2, 3, 4):
+            assert g.loc[g["class"] == c, "area_ha"].sum() == pytest.approx((k == c).sum() * 0.09, abs=1e-3)
+    r2 = pipeline.run(geom, [2025], out_dir=tmp_path / "b", crs="EPSG:2180", log=lambda *_: None, vector_output=False)
+    assert not (tmp_path / "b" / vector.FILE_NAME).exists() and r2["B"]
