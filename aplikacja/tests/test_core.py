@@ -297,10 +297,14 @@ def test_run_writes_land_cover_gpkg(tmp_path, monkeypatch):
     rng = np.random.default_rng(1)
 
     def fake_features(t, gb, log=print, max_cloud=70, **_):
-        return rng.random((len(features.NAMES), *gb.shape), dtype="float32"), {"epoch": t, "scenes": 1, "scene_ids": []}
+        info = {"epoch": t, "scenes": 1, "scene_ids": ["S1"], "observation_days": 2, "observation_days_with_data": 1,
+                "days_without_data": ["1990-07-01"]}
+        return rng.random((len(features.NAMES), *gb.shape), dtype="float32"), info, np.full(gb.shape, 3, "uint16")
 
-    def fake_mask(gb, log=print, **_):
+    def fake_mask(gb, log=print, loaded=None, **_):
         M = np.zeros(gb.shape, bool); M[: gb.shape[0] // 2] = True
+        if loaded is not None:
+            loaded[:] = [2017, 2023]
         return M
 
     monkeypatch.setattr(features, "epoch_features", fake_features)
@@ -315,5 +319,67 @@ def test_run_writes_land_cover_gpkg(tmp_path, monkeypatch):
         assert g.geometry.is_valid.all()
         for c in (1, 2, 3, 4):
             assert g.loc[g["class"] == c, "area_ha"].sum() == pytest.approx((k == c).sum() * 0.09, abs=1e-3)
+    # provenance of the inputs: clear-observation raster, observation days and the maps behind the extent mask
+    import json
+    with rasterio.open(tmp_path / "clear_observations_1990.tif") as d:
+        n = d.read(1)
+    assert set(np.unique(n)) <= {3, 65535} and (n == 3).any()
+    meta = json.loads((tmp_path / "metadata.json").read_text(encoding="utf-8"))
+    assert meta["extent_years_loaded"] == [2017, 2023]
+    assert meta["observation_days"]["1990"] == {"found": 2, "with_data": 1, "without_data": ["1990-07-01"]}
+    rows = (tmp_path / "input_scenes.csv").read_text(encoding="utf-8").splitlines()
+    assert "clear_obs_summer_median" in rows[0] and "days_without_data" not in rows[0]
     r2 = pipeline.run(geom, [2025], out_dir=tmp_path / "b", crs="EPSG:2180", log=lambda *_: None, vector_output=False)
     assert not (tmp_path / "b" / vector.FILE_NAME).exists() and r2["B"]
+
+
+def test_extent_mask_reports_loaded_years(monkeypatch):
+    """A map that cannot be read is reported: the mask then comes from the remaining year."""
+    from odc.geo.geobox import GeoBox
+    from odc.geo.geom import BoundingBox
+    gb = GeoBox.from_bbox(BoundingBox(0, 0, 300, 300, "EPSG:2180"), crs="EPSG:2180", resolution=30)
+
+    def fake_map(collection, year, geobox, asset="data"):
+        if year == 2023:
+            raise RuntimeError("unreadable")
+        return np.full((30, 30), series.IO_BUILT, "uint8"), None
+
+    monkeypatch.setattr(data, "load_10m_map", fake_map)
+    loaded, messages = [], []
+    M = series.extent_mask(gb, log=messages.append, years=(2017, 2023), loaded=loaded)
+    assert M.all() and loaded == [2017]
+    assert any("WARNING" in m and "1 of 2" in m for m in messages)
+
+
+def test_clear_observation_count(monkeypatch):
+    """The count raster equals the number of clear summer values per pixel; empty days are listed."""
+    from odc.geo.geobox import GeoBox
+    from odc.geo.geom import BoundingBox
+    gb = GeoBox.from_bbox(BoundingBox(0, 0, 300, 240, "EPSG:2180"), crs="EPSG:2180", resolution=30)
+
+    class Item:
+        def __init__(self, i, month):
+            import datetime
+            self.id = f"S{i}"; self.datetime = datetime.datetime(1990, month, 10); self.properties = {"platform": "landsat-5"}
+
+    items = [Item(1, 7), Item(2, 7), Item(3, 8), Item(4, 4)]
+
+    def fake_load(its, geobox, bands, pool=None, days=None):
+        v = np.full((len(its), *geobox.shape), 0.2, "float32")
+        if any(i.datetime.month == 7 for i in its):
+            v[0, :2] = np.nan            # first summer scene: two cloudy rows
+            v[1] = np.nan                # second summer scene: no data at all
+            if days is not None:
+                days.update({"1990-07-10": True, "1990-07-11": False, "1990-08-10": True})
+        elif days is not None:
+            days["1990-04-10"] = True
+        return {b: v.copy() for b in bands}
+
+    monkeypatch.setattr(data, "search_scenes", lambda *a, **k: items)
+    monkeypatch.setattr(data, "load_reflectance", fake_load)
+    F, info, N = features.epoch_features(1990, gb, log=lambda *_: None, return_counts=True)
+    assert F.shape == (len(features.NAMES), *gb.shape) and N.dtype == np.uint16
+    assert (N[:2] == 1).all() and (N[2:] == 2).all()
+    assert info["observation_days"] == 4 and info["observation_days_with_data"] == 3
+    assert info["days_without_data"] == ["1990-07-11"]
+    assert len(features.epoch_features(1990, gb, log=lambda *_: None)) == 2

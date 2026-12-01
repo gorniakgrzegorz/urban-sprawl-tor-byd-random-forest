@@ -93,12 +93,12 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
 
     def epoch_features(t):
         # the cache key includes the grid and the cloud limit, so a different area never reuses these features
-        f = cache / f"features_{t}_{key}.npy"
-        if f.exists():
-            return np.load(f), json.loads(f.with_suffix(".json").read_text())
-        F, info = features.epoch_features(t, gb, log, max_cloud)
-        np.save(f, F); f.with_suffix(".json").write_text(json.dumps(info))
-        return F, info
+        f = cache / f"features_{t}_{key}.npy"; fn = cache / f"clear_observations_{t}_{key}.npy"
+        if f.exists() and fn.exists():
+            return np.load(f), json.loads(f.with_suffix(".json").read_text()), np.load(fn)
+        F, info, N = features.epoch_features(t, gb, log, max_cloud, return_counts=True)
+        np.save(f, F); np.save(fn, N); f.with_suffix(".json").write_text(json.dumps(info))
+        return F, info, N
 
     if mode == "pretrained":
         rf2, _ = model.load(PRETRAINED[0])
@@ -107,7 +107,7 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
     elif mode == "local":
         step("train")
         log("Model: local training on IO LULC 2023 labels and epoch 2025 features")
-        F25, _ = epoch_features(2025)
+        F25, _, _ = epoch_features(2025)
         lab = teacher_labels(gb, 2023, log)
         X, y = model.sample_points(np.where(lab == 255, 255, (lab == 1).astype("uint8")), F25, mask=area)
         rf2 = model.train(X, y)
@@ -124,7 +124,7 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
     for i, t in enumerate(epochs, 1):
         step(f"epoch {t} ({i}/{len(epochs)})")
         try:
-            F, info = epoch_features(t)
+            F, info, N = epoch_features(t)
         except Exception as e:
             log(f"  epoch {t} skipped: {e}"); continue
         P[t] = model.predict(rf2, F)[i_built]
@@ -133,12 +133,18 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
         nb = [j for j, c in enumerate(cl) if c != 1]
         K4[t] = cl[nb][np.nanargmax(np.nan_to_num(p4[nb], nan=-1), axis=0)].astype("uint8")
         K4[t][np.isnan(p4[0])] = 0  # no data
+        if area.any():
+            q = np.percentile(N[area], [5, 50])
+            info = dict(info, clear_obs_summer_p5=float(q[0]), clear_obs_summer_median=float(q[1]))
         inputs.append(info)
         write_tif(out / f"built_up_probability_{t}.tif", np.where(np.isnan(P[t]), 255, np.round(P[t] * 100)), gb, "uint8", 255)
+        # number of clear summer observations behind the summer median (65535: outside the area)
+        write_tif(out / f"clear_observations_{t}.tif", np.where(area, N, 65535), gb, "uint16", 65535)
     if not P:
         raise RuntimeError("No epoch could be computed")
     step("series")
-    M = series.extent_mask(gb, log, years=extent_years)
+    mask_years = []
+    M = series.extent_mask(gb, log, years=extent_years, loaded=mask_years)
     if not M.any():
         raise RuntimeError("The IO LULC extent mask could not be loaded or contains no built-up land in this area")
     B = series.monotonic_series(P, threshold, M)
@@ -159,7 +165,7 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
     forms = series.growth_forms(B, area)
     step("tables")
     for name, rows in (("epoch_metrics.csv", _rounded(table)), ("growth_forms.csv", _rounded(forms, 1)),
-                       ("input_scenes.csv", [{k: v for k, v in r.items() if k != "scene_ids"} for r in inputs])):
+                       ("input_scenes.csv", [{k: v for k, v in r.items() if k not in ("scene_ids", "days_without_data")} for r in inputs])):
         if rows:
             with open(out / name, "w", newline="", encoding="utf-8") as f:
                 w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
@@ -171,7 +177,13 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
     viz.area_chart(table, out / "built_up_area_chart.png", lang)
     meta = dict(software=f"landcoverrewind {__version__}", area_km2=round(float(km2), 2), crs=str(gb.crs), epochs=ep,
                 mode=mode, threshold=threshold, max_cloud=max_cloud, extent_years=list(extent_years),
-                scenes={o["epoch"]: o.get("scene_ids", []) for o in inputs}, date=time.strftime("%Y-%m-%d"),
+                extent_years_loaded=mask_years,
+                scenes={o["epoch"]: o.get("scene_ids", []) for o in inputs},
+                # scenes: identifiers returned by the catalogue search; observation_days: solar days of these scenes,
+                # with_data: days that delivered at least one non-fill pixel in the grid, without_data: the other days
+                observation_days={o["epoch"]: dict(found=o.get("observation_days"), with_data=o.get("observation_days_with_data"),
+                                                   without_data=o.get("days_without_data", [])) for o in inputs},
+                date=time.strftime("%Y-%m-%d"),
                 runtime_s=round(time.time() - t0), skipped_epochs=[t for t in epochs if t not in P],
                 no_data_share_in_area={t: round(float((np.isnan(P[t]) & area).sum() / max(area.sum(), 1)), 4) for t in P},
                 grid=dict(transform=list(gb.affine)[:6], shape=list(gb.shape)),

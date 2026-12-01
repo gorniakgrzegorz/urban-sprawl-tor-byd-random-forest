@@ -1,5 +1,13 @@
 # Seria zabudowy Torunia i Bydgoszczy 1975–2025 z klasyfikatora Random Forest uczonego na etykietach Dynamic World
 
+## English summary
+
+Code and result data for reconstructing built-up expansion of Toruń and Bydgoszcz (Poland), 1975–2025. A Random Forest classifier trained only on present-day Dynamic World 2025 labels is applied backwards to archival Landsat imagery (1985–2025) and, through a sensor bridge at the 1985 epoch, to Landsat MSS imagery (1975 and 1980). The resulting built-up series is used to compute urban sprawl indicators, landscape metrics and the SDG 11.3.1 indicator (LCRPGR), including on the 1 km census grid of the 2011 and 2021 Polish censuses. `kod/` holds the Google Colab notebook (24 chapters, 167 code cells, without stored outputs); `tabele/` holds the result tables; `metadane/` holds model cards, the classifier register and file lists. Reproduction requires a Google Earth Engine account and project (variable `PROJEKT_GEE`) and the input files listed in `metadane/pliki_wejsciowe.csv`. Code: MIT; result data: CC BY 4.0. The notebook and data descriptions are in Polish.
+
+The open tool **Land Cover Rewind** (Python package, browser app and command line; English README, user guide and change log) is in the folder [`aplikacja`](aplikacja/README.md) (*aplikacja* is Polish for application). Releases of the tool are marked with git tags `landcoverrewind-<version>` and archived in Zenodo: https://doi.org/10.5281/zenodo.24332551. The remainder of this file describes the research project in Polish.
+
+---
+
 **Strona projektu:** https://landcoverrewind.pl/
 
 **Aplikacja Land Cover Rewind 1985–2025** dla dowolnego obszaru, bez konta Google: folder aplikacja w tym repozytorium, DOI wszystkich wersji https://doi.org/10.5281/zenodo.24332551. Od wersji 1.5.0 mapy pokrycia terenu są zapisywane także jako jednorodne poligony w pliku GeoPackage.
@@ -82,7 +90,3 @@ Kod: MIT (`LICENSE`). Tabele wynikowe, karty modeli, metadane i dane własne: CC
 Dane do cytowania są w `CITATION.cff` (na GitHubie przycisk „Cite this repository”). Prosimy o podanie wersji i DOI rekordu Zenodo.
 
 ---
-
-## English summary
-
-Code and result data for reconstructing built-up expansion of Toruń and Bydgoszcz (Poland), 1975–2025. A Random Forest classifier trained only on present-day Dynamic World 2025 labels is applied backwards to archival Landsat imagery (1985–2025) and, through a sensor bridge at the 1985 epoch, to Landsat MSS imagery (1975 and 1980). The resulting built-up series is used to compute urban sprawl indicators, landscape metrics and the SDG 11.3.1 indicator (LCRPGR), including on the 1 km census grid of the 2011 and 2021 Polish censuses. `kod/` holds the Google Colab notebook (24 chapters, 167 code cells, without stored outputs); `tabele/` holds the result tables; `metadane/` holds model cards, the classifier register and file lists. Reproduction requires a Google Earth Engine account and project (variable `PROJEKT_GEE`) and the input files listed in `metadane/pliki_wejsciowe.csv`. Code: MIT; result data: CC BY 4.0. The notebook and data descriptions are in Polish.

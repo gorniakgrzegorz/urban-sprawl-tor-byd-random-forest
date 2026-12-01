@@ -1,0 +1,186 @@
+{
+ "versions": [
+  "1.5.0",
+  "1.5.1"
+ ],
+ "area": "aplikacja/examples/torun_centre.geojson (9.1 km2), EPSG:2180, nine epochs, default settings",
+ "rasters": {
+  "built_up_1985.tif": {
+   "identical": true,
+   "sha256": "fad84ca52a4660e7"
+  },
+  "built_up_1990.tif": {
+   "identical": true,
+   "sha256": "672e8347e361558c"
+  },
+  "built_up_1995.tif": {
+   "identical": true,
+   "sha256": "c2e11a929265a16d"
+  },
+  "built_up_2000.tif": {
+   "identical": true,
+   "sha256": "8dd248043f6d39df"
+  },
+  "built_up_2005.tif": {
+   "identical": true,
+   "sha256": "46b06a7481105793"
+  },
+  "built_up_2010.tif": {
+   "identical": true,
+   "sha256": "f3227a4bad58af35"
+  },
+  "built_up_2015.tif": {
+   "identical": true,
+   "sha256": "f018a3e16e3ccf75"
+  },
+  "built_up_2020.tif": {
+   "identical": true,
+   "sha256": "2aeb4a475f967107"
+  },
+  "built_up_2025.tif": {
+   "identical": true,
+   "sha256": "9d68a8417bf6b8ac"
+  },
+  "built_up_probability_1985.tif": {
+   "identical": true,
+   "sha256": "ffa89218b27c427c"
+  },
+  "built_up_probability_1990.tif": {
+   "identical": true,
+   "sha256": "80f4e7e3cd42e91f"
+  },
+  "built_up_probability_1995.tif": {
+   "identical": true,
+   "sha256": "ead5d4d536c2fe96"
+  },
+  "built_up_probability_2000.tif": {
+   "identical": true,
+   "sha256": "dfdf1e45d2296e65"
+  },
+  "built_up_probability_2005.tif": {
+   "identical": true,
+   "sha256": "7e8c97ca9d107d3b"
+  },
+  "built_up_probability_2010.tif": {
+   "identical": true,
+   "sha256": "358ff768def2a6d4"
+  },
+  "built_up_probability_2015.tif": {
+   "identical": true,
+   "sha256": "2c9f8dee8b0cbc48"
+  },
+  "built_up_probability_2020.tif": {
+   "identical": true,
+   "sha256": "64bb59ecbc9a1241"
+  },
+  "built_up_probability_2025.tif": {
+   "identical": true,
+   "sha256": "c32b170943a00298"
+  },
+  "first_detection_epoch.tif": {
+   "identical": true,
+   "sha256": "4084c9b5a8b6d390"
+  },
+  "land_cover_4class_1985.tif": {
+   "identical": true,
+   "sha256": "b9f7d6c905683719"
+  },
+  "land_cover_4class_1990.tif": {
+   "identical": true,
+   "sha256": "74ceaf84b5854be1"
+  },
+  "land_cover_4class_1995.tif": {
+   "identical": true,
+   "sha256": "49b9d38b03c1baa9"
+  },
+  "land_cover_4class_2000.tif": {
+   "identical": true,
+   "sha256": "29bcc381b9196dca"
+  },
+  "land_cover_4class_2005.tif": {
+   "identical": true,
+   "sha256": "45b8df49b1f0b1e0"
+  },
+  "land_cover_4class_2010.tif": {
+   "identical": true,
+   "sha256": "657302576cf01d8c"
+  },
+  "land_cover_4class_2015.tif": {
+   "identical": true,
+   "sha256": "14a006189fde77b2"
+  },
+  "land_cover_4class_2020.tif": {
+   "identical": true,
+   "sha256": "65ef2767a9a818b6"
+  },
+  "land_cover_4class_2025.tif": {
+   "identical": true,
+   "sha256": "57b167e78cd18ac2"
+  }
+ },
+ "new_in_1.5.1": [
+  "clear_observations_1985.tif",
+  "clear_observations_1990.tif",
+  "clear_observations_1995.tif",
+  "clear_observations_2000.tif",
+  "clear_observations_2005.tif",
+  "clear_observations_2010.tif",
+  "clear_observations_2015.tif",
+  "clear_observations_2020.tif",
+  "clear_observations_2025.tif"
+ ],
+ "polygons_identical": true,
+ "all_rasters_identical": true,
+ "epoch_metrics_identical": true,
+ "observation_days_1.5.1": {
+  "1985": {
+   "found": 53,
+   "with_data": 53,
+   "without_data": 0
+  },
+  "1990": {
+   "found": 60,
+   "with_data": 60,
+   "without_data": 0
+  },
+  "1995": {
+   "found": 56,
+   "with_data": 56,
+   "without_data": 0
+  },
+  "2000": {
+   "found": 92,
+   "with_data": 92,
+   "without_data": 0
+  },
+  "2005": {
+   "found": 86,
+   "with_data": 86,
+   "without_data": 0
+  },
+  "2010": {
+   "found": 107,
+   "with_data": 107,
+   "without_data": 0
+  },
+  "2015": {
+   "found": 60,
+   "with_data": 60,
+   "without_data": 0
+  },
+  "2020": {
+   "found": 52,
+   "with_data": 52,
+   "without_data": 0
+  },
+  "2025": {
+   "found": 134,
+   "with_data": 134,
+   "without_data": 0
+  }
+ },
+ "extent_years_loaded": [
+  2017,
+  2023
+ ]
+}

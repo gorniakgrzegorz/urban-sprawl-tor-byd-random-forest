@@ -30,6 +30,7 @@ The progress bar shows the current step: grid preparation, (local mode) training
 2. `epoch_metrics.csv` gives the built-up area and landscape metrics per epoch; `growth_forms.csv` splits the new built-up land of each period into infill, edge expansion and leapfrog.
 3. `built_up_probability_<epoch>.tif` keeps the raw classifier output, which allows other thresholds or rules to be tested in QGIS or Python.
 4. `land_cover_4class.gpkg` holds the four-class maps as polygons, one layer `land_cover_<epoch>` per epoch. Each polygon is one connected patch of a single class with the fields `class`, `name_en`, `name_pl` and `area_ha`; outlines follow pixel edges, so the areas equal those of the rasters. Untick "Also save land cover as polygons" (or pass `--no-vector`) for large areas, where the file can reach several hundred megabytes. A finished run is vectorised with `python -m landcoverrewind.vector --results results`.
+   `clear_observations_<epoch>.tif` gives the number of clear summer observations per pixel; where it is low (often in 1985–1995), the composite and the map of that epoch are less reliable. `metadata.json` lists, for every epoch, the observation days found and those that delivered no data.
 
 ## 5a. Optional: SDG indicator 11.3.1
 

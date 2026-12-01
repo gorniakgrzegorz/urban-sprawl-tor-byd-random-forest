@@ -70,31 +70,37 @@ def _median(a):
         return np.nanmedian(a, axis=0).astype("float32")
 
 
-def _tile_features(summer, spring, other, gb, pool):
-    """Summer and spring composites and NDVI percentiles for one tile."""
+def _tile_features(summer, spring, other, gb, pool, days=None):
+    """Summer and spring composites, NDVI percentiles and the number of clear summer observations for one tile."""
     S = P = None; red_all, nir_all = [], []
+    count = np.zeros(gb.shape, "uint16")
     if summer:
-        d = data.load_reflectance(summer, gb, data.BANDS, pool)
+        d = data.load_reflectance(summer, gb, data.BANDS, pool, days)
+        count = np.isfinite(d["nir08"]).sum(axis=0).astype("uint16")
         S = np.stack([_median(d[b]) for b in data.BANDS]); red_all.append(d["red"]); nir_all.append(d["nir08"]); del d
     if spring:
-        d = data.load_reflectance(spring, gb, ("blue", "red", "nir08", "swir16"), pool)
+        d = data.load_reflectance(spring, gb, ("blue", "red", "nir08", "swir16"), pool, days)
         P = np.full((6,) + gb.shape, np.nan, "float32")
         for b in ("blue", "red", "nir08", "swir16"):
             P[data.BANDS.index(b)] = _median(d[b])
         red_all.append(d["red"]); nir_all.append(d["nir08"]); del d
     if other:
-        d = data.load_reflectance(other, gb, ("red", "nir08"), pool)
+        d = data.load_reflectance(other, gb, ("red", "nir08"), pool, days)
         red_all.append(d["red"]); nir_all.append(d["nir08"]); del d
     r, n = np.concatenate(red_all), np.concatenate(nir_all); del red_all, nir_all
     with np.errstate(invalid="ignore", divide="ignore"), warnings.catch_warnings():
         warnings.simplefilter("ignore", category=RuntimeWarning)
         nd = (n - r) / (n + r); del r, n
         q = np.nanpercentile(nd, [5, 95], axis=0).astype("float32")
-    return S, P, q
+    return S, P, q, count
 
 
-def epoch_features(t: int, geobox, log=print, max_cloud=70, tile=768, pool=None):
-    """Feature stack (19, H, W) and input description for epoch t."""
+def epoch_features(t: int, geobox, log=print, max_cloud=70, tile=768, pool=None, return_counts=False):
+    """Feature stack (19, H, W) and input description for epoch t.
+
+    return_counts: also return the number of clear summer (June-September) observations per pixel (uint16, H x W),
+    i.e. the number of values behind the summer median.
+    """
     years = (t - 1, t + 1)
     log(f"  epoch {t}: searching Landsat scenes {years[0]}-{years[1]}")
     items = data.search_scenes(geobox, years, max_cloud)
@@ -108,13 +114,13 @@ def epoch_features(t: int, geobox, log=print, max_cloud=70, tile=768, pool=None)
         raise RuntimeError(f"No summer scenes for epoch {t}")
     H, W = geobox.shape
     S = np.full((6, H, W), np.nan, "float32"); P = np.full((6, H, W), np.nan, "float32")
-    Q = np.full((2, H, W), np.nan, "float32")
+    Q = np.full((2, H, W), np.nan, "float32"); N = np.zeros((H, W), "uint16"); days = {}
     tiles = [(y, x) for y in range(0, H, tile) for x in range(0, W, tile)]
     has_spring = False
     for k, (y, x) in enumerate(tiles, 1):
         gb = geobox[y:min(y + tile, H), x:min(x + tile, W)]; h, w = gb.shape
-        s, p, q = _tile_features(summer, spring, other, gb, pool)
-        S[:, y:y + h, x:x + w] = s; Q[:, y:y + h, x:x + w] = q
+        s, p, q, n = _tile_features(summer, spring, other, gb, pool, days)
+        S[:, y:y + h, x:x + w] = s; Q[:, y:y + h, x:x + w] = q; N[y:y + h, x:x + w] = n
         if p is not None:
             P[:, y:y + h, x:x + w] = p; has_spring = True
         if len(tiles) > 1:
@@ -127,6 +133,11 @@ def epoch_features(t: int, geobox, log=print, max_cloud=70, tile=768, pool=None)
     F = np.stack([*S, i_summer["ndvi"], i_summer["ndbi"], i_summer["ndwi"], i_summer["mndwi"], i_summer["bu"],
                   i_summer["bsi"], contrast, entropy, i_spring["ndvi"], i_spring["ndbi"], i_spring["bu"],
                   i_spring["bsi"], Q[1] - Q[0]]).astype("float32")
-    return F, dict(epoch=t, scenes=len(items), scenes_summer=len(summer), scenes_spring=len(spring),
-                   sensors=", ".join(sorted({i.properties["platform"] for i in items})),
-                   scene_ids=sorted(i.id for i in items))
+    empty = sorted(d for d, g in days.items() if not g)
+    if empty:
+        log(f"    {len(empty)} of {len(days)} observation days delivered no data in the area (no coverage or unreadable scene)")
+    info = dict(epoch=t, scenes=len(items), scenes_summer=len(summer), scenes_spring=len(spring),
+                sensors=", ".join(sorted({i.properties["platform"] for i in items})),
+                observation_days=len(days), observation_days_with_data=len(days) - len(empty),
+                scene_ids=sorted(i.id for i in items), days_without_data=empty)
+    return (F, info, N) if return_counts else (F, info)

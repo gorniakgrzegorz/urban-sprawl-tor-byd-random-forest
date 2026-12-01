@@ -50,6 +50,7 @@ Docker: `docker build -t landcoverrewind . && docker run -p 8501:8501 landcoverr
 |---|---|
 | `built_up_<epoka>.tif` | zabudowa serii monotonicznej (1 = zabudowa, 0 = brak, 255 = poza obszarem), 30 m |
 | `built_up_probability_<epoka>.tif` | prawdopodobieństwo zabudowy przed więzami, 0–100 (255 = brak danych) |
+| `clear_observations_<epoka>.tif` | liczba czystych obserwacji z okresu czerwiec–wrzesień, z których policzono medianę letnią piksela (65535 poza obszarem) |
 | `land_cover_4class_<epoka>.tif` | 1 zabudowa, 2 lasy i drzewa, 3 wody, 4 pozostałe, 0 = brak danych lub poza obszarem |
 | `land_cover_4class.gpkg` | mapy czterech klas jako poligony, osobna warstwa `land_cover_<epoka>` dla każdej epoki; każdy poligon to jeden spójny płat pikseli jednej klasy (piksele stykające się bokiem), z polami `epoch`, `class`, `name_en`, `name_pl`, `area_ha`; granice biegną po krawędziach pikseli, więc powierzchnie klas są równe powierzchniom z rastra; bez wygładzania i bez minimalnej jednostki kartowania; pominięcie: `--no-vector`, utworzenie później: `python -m landcoverrewind.vector --results wyniki` |
 | `first_detection_epoch.tif` | epoka, w której piksel pierwszy raz jest zabudową; 0 = nigdy niezabudowany, −1 = poza obszarem |

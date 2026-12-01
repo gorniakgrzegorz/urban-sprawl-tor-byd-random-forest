@@ -84,8 +84,12 @@ def search_scenes(geobox: GeoBox, years: tuple[int, int], max_cloud: int = 70):
     return items
 
 
-def load_reflectance(items, geobox: GeoBox, bands, pool: int | None = None) -> dict:
-    """Cloud-masked, OLI-equivalent reflectance for the requested bands as arrays (time, y, x)."""
+def load_reflectance(items, geobox: GeoBox, bands, pool: int | None = None, days: dict | None = None) -> dict:
+    """Cloud-masked, OLI-equivalent reflectance for the requested bands as arrays (time, y, x).
+
+    days: optional dict filled with {solar day: True when the day delivered at least one non-fill pixel in this grid}.
+    A day is False when its scenes do not cover the grid or their assets could not be read (reading does not stop on errors).
+    """
     out = {b: [] for b in bands}
     for group in ("oli", "tm"):
         its = [i for i in items if (i.properties["platform"] in ("landsat-8", "landsat-9")) == (group == "oli")]
@@ -94,6 +98,10 @@ def load_reflectance(items, geobox: GeoBox, bands, pool: int | None = None) -> d
         ds = stac_load(its, bands=list(bands) + ["qa_pixel"], geobox=geobox, groupby="solar_day", pool=pool or THREADS,
                        resampling={"qa_pixel": "nearest", "*": "bilinear"}, fail_on_error=False)
         clear = (ds["qa_pixel"].values & QA_MASK) == 0
+        if days is not None:
+            got = (ds[bands[0]].values != 0).any(axis=(1, 2))
+            for d, g in zip(ds["time"].values, got):
+                d = str(d)[:10]; days[d] = bool(days.get(d, False) or g)
         for b in bands:
             j = BANDS.index(b)
             raw = ds[b].values

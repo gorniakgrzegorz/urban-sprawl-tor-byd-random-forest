@@ -19,20 +19,26 @@ def built_fraction(a10, shape30, code=IO_BUILT):
     return (data.to_blocks(a10, shape30) == code).mean(axis=-1)
 
 
-def extent_mask(geobox, log=print, min_share=5 / 9, years=(2017, 2023)):
+def extent_mask(geobox, log=print, min_share=5 / 9, years=(2017, 2023), loaded: list | None = None):
     """Extent constraint M: 30 m pixels in which at least 5 of 9 10 m cells are built-up in IO LULC 2017 or 2023 (the first and the last map in the catalogue).
 
     Counterpart of the Dynamic World 2015 and 2025 union used in the reference project (which needs a Google account).
     The variant was chosen by comparison with the reference series in Torun and Bydgoszcz (see the paper, Section 2.4).
+    loaded: optional list that receives the years whose map was read; a year that fails is reported with a warning,
+    because the mask is then built from the remaining map and differs from the default.
     """
-    M = np.zeros(geobox.shape, bool)
+    M = np.zeros(geobox.shape, bool); ok = []
     for year in years:
         try:
             a, _ = data.load_10m_map("io-lulc-annual-v02", year, geobox, "data")
             M |= built_fraction(a, geobox.shape) >= min_share - 1e-9
-            log(f"  extent mask: IO LULC {year} loaded")
+            ok.append(int(year)); log(f"  extent mask: IO LULC {year} loaded")
         except Exception as e:  # missing year: the mask is built from the remaining one
             log(f"  extent mask: IO LULC {year} skipped ({e})")
+    if len(ok) < len(tuple(years)):
+        log(f"  WARNING: extent mask built from {len(ok)} of {len(tuple(years))} IO LULC maps ({ok}); the series is not the default variant")
+    if loaded is not None:
+        loaded[:] = ok
     return M
 
 

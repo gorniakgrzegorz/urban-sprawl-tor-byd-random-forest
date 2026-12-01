@@ -35,3 +35,11 @@ IO LULC years: the variant names and the mask keys use "2024" (e.g. `IO 2024 >=5
 - `accuracy_demo.py` → `accuracy_demo.json`: error-adjusted built-up area of the 2025 epoch in the six Polish areas with `landcoverrewind.accuracy` (stratified sample of 600 pixels, at least 100 per class, seed 42, reference labels from BDOT10k built-up, transport areas and squares; comparison with the full BDOT10k reference area; empirical coverage of the 95% interval over 200 further samples). Uses `bdot_ref.py` (reference construction of `bdot_eval.py`; BDOT10k county exports in `data/bdot10k`, not redistributed).
 - `multiscale_demo.py` → `multiscale_demo.json`: agreement of new built-up land 1990–2015 with WSF Evolution in blocks of 1, 3, 10 and 33 pixels and for the whole area.
 - `memory_run.py` → `memory_run_9km2.json`, `memory_run_torun_city.json`: wall time and peak resident memory of the command line (nine epochs, default settings) on a Linux machine with 2 cores and 7.6 GB of memory.
+
+## Version 1.5.1 additions (checks after the internal reviews of 1 December 2026)
+
+- `eq_compare_1.5.0_1.5.1.json`: run of the example area (9.1 km², nine epochs) with versions 1.5.0 and 1.5.1; all 28 rasters, the polygons and the metrics table are identical; 1.5.1 adds nine `clear_observations_<epoch>.tif` rasters.
+- `review_checks.py` → `review_checks.json`: for run folders of version 1.5.1, the distribution of clear summer observations per pixel, F1 against WSF Evolution by classes of that number, the partition of the 2025 built-up area lying outside the BDOT10k reference, and a stratified sample of the 1990–2015 change map for photointerpretation (with a blind copy).
+- `sdg_thresholds.py` → `sdg_thresholds.json`: sensitivity of the cell-level SDG 11.3.1 results to the three thresholds of the population module.
+- `review_checks_colab.ipynb`: Google Colab notebook that runs the seven areas with version 1.5.1 (repeated timing), downloads WSF Evolution and BDOT10k and runs `review_checks.py`.
+- `timing_1.5.1.json`: wall time and peak resident memory of the 1.5.1 command line on a Linux machine with 2 cores and 7.6 GB of memory.

@@ -18,7 +18,7 @@ A Polish version of this document is in [README_PL.md](README_PL.md). A step-by-
 3. Double-click `run_windows.bat` in the application folder. The first start installs the packages (5–10 min); keep the black console window open while you work.
 4. The app opens in the browser at http://localhost:8501.
 
-Requirements: an internet connection (tested on a machine with 8 GB RAM and two cores; peak memory use was not measured), about 2 GB of disk space for the packages.
+Requirements: an internet connection (tested on machines with two cores and 7.6–8 GB RAM; peak resident memory was 674 MB for a 9.1 km² area and 1.85 GB for a 115.5 km² area), about 2 GB of disk space for the packages.
 
 ### Linux, macOS, command line, Docker
 
@@ -51,6 +51,7 @@ r["table"]          # per-epoch metrics; r["B"][1990] is the built-up map (bool 
 |---|---|
 | `built_up_<epoch>.tif` | built-up land of the monotonic series (1 built-up, 0 not built-up, 255 outside the area), 30 m |
 | `built_up_probability_<epoch>.tif` | Random Forest built-up probability before the series constraints, 0–100 (255 no data) |
+| `clear_observations_<epoch>.tif` | number of clear June–September observations behind the summer median of each pixel (65535 outside the area) |
 | `land_cover_4class_<epoch>.tif` | 1 built-up, 2 trees and forest, 3 water, 4 other, 0 no data or outside the area |
 | `land_cover_4class.gpkg` | the four-class maps as polygons, one layer `land_cover_<epoch>` per epoch; each polygon is one connected patch of pixels of a single class (pixels joined by an edge), with the fields `epoch`, `class`, `name_en`, `name_pl`, `area_ha`; outlines follow pixel edges, so class areas equal the raster areas; no smoothing or minimum mapping unit; skip with `--no-vector`, or create later with `python -m landcoverrewind.vector --results results` |
 | `first_detection_epoch.tif` | first epoch in which the pixel is built-up; 0 never built-up, −1 outside the area |
