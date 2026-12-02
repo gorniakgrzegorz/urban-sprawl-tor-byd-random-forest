@@ -1,44 +1,76 @@
 {
  "machine": "Linux, 2 cores, 8 GB RAM (cloud virtual machine), data read over the network, eight download threads",
- "software": "landcoverrewind 1.5.1 (commit e2ee1fe), command line, nine epochs, default settings, empty output folder",
+ "software": "landcoverrewind 1.5.1, command line, nine epochs 1985-2025, default settings, empty output folder; commits e2ee1fe (1 December), b286ec9 and 89852f0 (2 December), identical computation code",
  "runs": {
   "example_9km2_run1": {
    "seconds": 310.5,
-   "peak_rss_mb": 650
+   "peak_rss_mb": 650,
+   "area_km2": 9.06,
+   "scenes": 700
   },
   "example_9km2_run2": {
    "seconds": 308.2,
-   "peak_rss_mb": 642
+   "peak_rss_mb": 642,
+   "area_km2": 9.06,
+   "scenes": 700
   },
   "example_9km2_run3": {
    "seconds": 314.1,
-   "peak_rss_mb": 645
+   "peak_rss_mb": 645,
+   "area_km2": 9.06,
+   "scenes": 700
   },
   "torun_115.6km2": {
    "seconds": 532.6,
-   "peak_rss_mb": 1945
+   "peak_rss_mb": 1945,
+   "area_km2": 115.55,
+   "scenes": 701
   },
   "bydgoszcz_175.8km2": {
    "seconds": 871.8,
-   "peak_rss_mb": 4137
+   "peak_rss_mb": 4137,
+   "area_km2": 175.81,
+   "scenes": 995
   },
   "olsztyn_100.5km2": {
    "seconds": 539.7,
    "peak_rss_mb": 1273,
    "date": "2026-12-02",
-   "commit": "b286ec9"
+   "commit": "b286ec9",
+   "area_km2": 100.52,
+   "scenes": 1228
   },
   "opole_100.5km2": {
    "seconds": 415.7,
    "peak_rss_mb": 1224,
    "date": "2026-12-02",
-   "commit": "b286ec9"
+   "commit": "b286ec9",
+   "area_km2": 100.53,
+   "scenes": 866
   },
   "rzeszow_100.4km2": {
    "seconds": 370.8,
    "peak_rss_mb": 1122,
    "date": "2026-12-02",
-   "commit": "b286ec9"
+   "commit": "b286ec9",
+   "area_km2": 100.43,
+   "scenes": 758
+  },
+  "zielona_gora_100.5km2": {
+   "seconds": 376.7,
+   "peak_rss_mb": 1121,
+   "date": "2026-12-02",
+   "commit": "89852f0",
+   "area_km2": 100.45,
+   "scenes": 703
+  },
+  "brno_100.4km2": {
+   "seconds": 390.3,
+   "peak_rss_mb": 1183,
+   "date": "2026-12-02",
+   "commit": "89852f0",
+   "area_km2": 100.42,
+   "scenes": 787
   }
  },
  "polygon_export_of_finished_run": {

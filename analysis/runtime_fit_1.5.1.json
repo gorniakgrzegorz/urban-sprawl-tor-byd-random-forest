@@ -1,0 +1,22 @@
+{
+ "machine": "A (Linux virtual machine, 2 cores, 8 GB)",
+ "n": 8,
+ "intercept_min": 2.57,
+ "slope_s_per_km2": 3.21,
+ "r_time_area": 0.81,
+ "r_time_scenes": 0.54,
+ "minutes": {
+  "Toruń": 8.9,
+  "Bydgoszcz": 14.5,
+  "Olsztyn": 9.0,
+  "Opole": 6.9,
+  "Rzeszów": 6.2,
+  "Zielona Góra": 6.3,
+  "Brno": 6.5
+ },
+ "example_9km2_mean_min": 5.2,
+ "range_seven_areas_min": [
+  6.2,
+  14.5
+ ]
+}

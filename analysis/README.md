@@ -45,3 +45,4 @@ IO LULC years: the variant names and the mask keys use "2024" (e.g. `IO 2024 >=5
 - `timing_1.5.1.json`: wall time and peak resident memory of the 1.5.1 command line on a Linux machine with 2 cores and 8 GB of memory; polygon export of the finished runs timed separately.
 - `review_checks_7sites.json`: results of `review_checks.py` for the seven areas (version 1.5.1, epochs 1985–2025), with the provenance of every part in `_provenance`; `series_a_check_1.5.1.json`: side check against series A read from the Earth Engine assets (stack v3), which differ from the deposited series A rasters used in the article (see `_note`).
 - `timing_1.5.1_colab.json`: three timed runs per area on a Google Colab machine (2 CPUs, 13.6 GB); three runs that skipped the 2025 epoch are marked invalid.
+- `fig_runtime_151.py`: Figure 2 of the article (`Figure_2_runtime_1.5.1.*`) and the regression of run time against area for version 1.5.1 (`runtime_fit_1.5.1.json`) from the two timing files.
