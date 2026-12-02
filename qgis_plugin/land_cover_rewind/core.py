@@ -158,3 +158,50 @@ def result_layers(out_dir, epochs):
     if os.path.isfile(fd):
         out.append(dict(path=fd, kind="first_detection", year=None, title="First detection epoch"))
     return out
+
+
+VECTOR_FILE = "land_cover_4class.gpkg"
+
+
+def vector_layers(out_dir, epochs):
+    """Describe the polygon layers of land_cover_4class.gpkg (written by landcoverrewind 1.5.0 and newer).
+
+    Returns a list of dicts {path, layer, kind, year, title} for the requested epochs that exist in
+    the file; an empty list when the file is missing (older tool, or a run with --no-vector).
+    A GeoPackage is an SQLite database, so the layer names are read with the standard library.
+    """
+    import sqlite3
+    path = os.path.join(out_dir, VECTOR_FILE)
+    if not os.path.isfile(path):
+        return []
+    try:
+        con = sqlite3.connect(path)
+        try:
+            names = {r[0] for r in con.execute("SELECT table_name FROM gpkg_contents")}
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return []
+    out = []
+    for y in normalize_epochs(epochs):
+        name = f"land_cover_{y}"
+        if name in names:
+            out.append(dict(path=path, layer=name, kind="land_cover_polygons", year=y,
+                            title=f"Land cover polygons {y}"))
+    return out
+
+
+_FAILED_EPOCH_RE = re.compile(r"epoch (\d{4}) could not be computed")
+_MISSING_EPOCHS_RE = re.compile(r"warning: epochs \[([\d,\s]+)\] could not be computed")
+
+
+def failed_epochs(log_text):
+    """Epochs the tool reported as not computed (landcoverrewind 1.5.1 stops on the first one).
+
+    Returns a sorted list of years found in the log, empty when the run failed for another reason.
+    """
+    text = log_text or ""
+    years = {int(y) for y in _FAILED_EPOCH_RE.findall(text)}
+    for group in _MISSING_EPOCHS_RE.findall(text):
+        years.update(int(y) for y in re.findall(r"\d{4}", group))
+    return sorted(years)

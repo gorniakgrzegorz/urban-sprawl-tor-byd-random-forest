@@ -37,7 +37,7 @@ STR = {
         "title": "Land Cover Rewind",
         "intro": ("Odtwarza mapy zabudowy i pokrycia terenu z archiwum Landsat dla wskazanego "
                   "obszaru. Wskaż obszar, wybierz lata i kliknij „Uruchom”. Wyniki pojawią się "
-                  "jako warstwy rastrowe na mapie."),
+                  "na mapie jako warstwy rastrowe i poligony pokrycia terenu."),
         "grp_area": "Obszar zainteresowania",
         "opt_layer": "Z warstwy poligonowej w projekcie",
         "opt_draw": "Narysuj prostokąt na mapie",
@@ -91,13 +91,16 @@ STR = {
         "msg_done": "Gotowe. Dodano warstw wynikowych: {n}.",
         "msg_none": "Obliczenia zakończone, ale nie znaleziono warstw wynikowych.",
         "msg_cancel": "Obliczenia przerwane lub zakończone błędem.",
+        "msg_epoch_failed": ("Nie udało się obliczyć epoki {ep}, więc przebieg został zatrzymany i nie zapisał serii. "
+                             "Uruchom obliczenia ponownie z tym samym folderem wyników: gotowe epoki nie będą liczone od nowa. "
+                             "Jeśli błąd się powtarza, odznacz tę epokę."),
         "draw_tip": "Kliknij i przeciągnij na mapie, aby narysować prostokątny obszar.",
     },
     "en": {
         "title": "Land Cover Rewind",
         "intro": ("Reconstructs built-up and land-cover maps from the Landsat archive for an area "
                   "you choose. Pick the area, choose the years and click “Run”. Results are added "
-                  "to the map as raster layers."),
+                  "to the map as raster layers and land cover polygons."),
         "grp_area": "Area of interest",
         "opt_layer": "From a polygon layer in the project",
         "opt_draw": "Draw a rectangle on the map",
@@ -151,6 +154,9 @@ STR = {
         "msg_done": "Done. Result layers added: {n}.",
         "msg_none": "The run finished but no result layers were found.",
         "msg_cancel": "The run was cancelled or failed.",
+        "msg_epoch_failed": ("Epoch {ep} could not be computed, so the run stopped and wrote no series. "
+                             "Run again with the same output folder: finished epochs are not computed again. "
+                             "If the error repeats, untick this epoch."),
         "draw_tip": "Click and drag on the map to draw a rectangular area.",
     },
 }
@@ -694,8 +700,12 @@ class LandCoverRewindDialog(QDialog):
         extent.setMinimal()
         canvas = self.iface.mapCanvas()
         dst = canvas.mapSettings().destinationCrs()
+        layers += core.vector_layers(self._out_dir, self._epochs)
         for info in layers:
-            rl = QgsRasterLayer(info["path"], info["title"])
+            if info["kind"] == "land_cover_polygons":
+                rl = QgsVectorLayer(f'{info["path"]}|layername={info["layer"]}', info["title"], "ogr")
+            else:
+                rl = QgsRasterLayer(info["path"], info["title"])
             if not rl.isValid():
                 continue
             QgsProject.instance().addMapLayer(rl)
@@ -722,6 +732,9 @@ class LandCoverRewindDialog(QDialog):
         from qgis.core import Qgis
         self._finish_common()
         err = (self.task.error if self.task else "") or self.T("msg_cancel")
+        failed = core.failed_epochs(self.task.log_text()) if self.task else []
+        if failed:
+            err = self.T("msg_epoch_failed", ep=", ".join(str(y) for y in failed))
         self._message(err, Qgis.MessageLevel.Warning)
         self.task = None
 

@@ -124,3 +124,24 @@ def test_project_and_requirements_paths():
     assert core.requirements_path(cli).endswith("requirements.txt")
     assert core.project_dir("") == ""
     assert core.requirements_path("") == ""
+
+
+def test_vector_layers_lists_existing_epochs(tmp_path):
+    import sqlite3
+    assert core.vector_layers(str(tmp_path), [1990, 2025]) == []          # no file: older tool or --no-vector
+    con = sqlite3.connect(tmp_path / core.VECTOR_FILE)
+    con.execute("CREATE TABLE gpkg_contents (table_name TEXT)")
+    con.executemany("INSERT INTO gpkg_contents VALUES (?)", [("land_cover_1990",), ("land_cover_2025",)])
+    con.commit(); con.close()
+    got = core.vector_layers(str(tmp_path), [2025, 2000, 1990])
+    assert [(g["layer"], g["year"], g["kind"]) for g in got] == [("land_cover_1990", 1990, "land_cover_polygons"),
+                                                               ("land_cover_2025", 2025, "land_cover_polygons")]
+    (tmp_path / "bad").mkdir(); (tmp_path / "bad" / core.VECTOR_FILE).write_text("not a geopackage")
+    assert core.vector_layers(str(tmp_path / "bad"), [1990]) == []
+
+
+def test_failed_epochs_from_log():
+    log = "[ 40%] epoch 2000 (4/9)\n  epoch 2000 failed (x); retrying once\nerror: epoch 2000 could not be computed: x. The run was stopped"
+    assert core.failed_epochs(log) == [2000]
+    assert core.failed_epochs("warning: epochs [1985, 2025] could not be computed and are missing from the results") == [1985, 2025]
+    assert core.failed_epochs("error: the area is empty") == [] and core.failed_epochs(None) == []

@@ -1,6 +1,9 @@
-"""Renderers for the result rasters. Imported only inside QGIS."""
+"""Renderers for the result rasters and polygons. Imported only inside QGIS."""
 from qgis.PyQt.QtGui import QColor
 from qgis.core import (
+    QgsCategorizedSymbolRenderer,
+    QgsFillSymbol,
+    QgsRendererCategory,
     QgsPalettedRasterRenderer,
     QgsColorRampShader,
     QgsRasterShader,
@@ -65,11 +68,23 @@ def apply_first_detection_style(layer, epochs):
     layer.triggerRepaint()
 
 
+def apply_lc4_polygon_style(layer):
+    """Colour the land cover polygons by their `class` field, with the colours of the rasters."""
+    categories = []
+    for value, (r, g, b), label in core.LC4_CLASSES:
+        symbol = QgsFillSymbol.createSimple({"color": f"{r},{g},{b},255", "outline_style": "no"})
+        categories.append(QgsRendererCategory(value, symbol, label))
+    layer.setRenderer(QgsCategorizedSymbolRenderer("class", categories))
+    layer.triggerRepaint()
+
+
 def style_layer(layer, kind, epochs=None):
     """Apply the right renderer for a result layer described by core.result_layers."""
     if kind == "built_up":
         apply_builtup_style(layer)
     elif kind == "land_cover_4class":
         apply_lc4_style(layer)
+    elif kind == "land_cover_polygons":
+        apply_lc4_polygon_style(layer)
     elif kind == "first_detection":
         apply_first_detection_style(layer, epochs or core.EPOCHS)
