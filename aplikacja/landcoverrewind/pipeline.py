@@ -62,13 +62,16 @@ def _versions():
 
 
 def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results", crs=None, max_cloud=70,
-        log=print, progress=None, lang="en", extent_years=(2017, 2023), vector_output=True):
+        log=print, progress=None, lang="en", extent_years=(2017, 2023), vector_output=True, skip_failed_epochs=False):
     """Reconstruct the built-up series and four-class maps for `geom` (odc.geo Geometry).
 
     mode: "pretrained" uses the 2025 pretrained model (trained on Toruń & Bydgoszcz); "local" trains on IO LULC 2023 labels in the area
     (the most recent IO LULC map in the catalogue).
     progress(fraction 0-1, step description) lets a user interface show a progress bar.
     vector_output: also write the four-class maps as homogeneous polygons (land_cover_4class.gpkg, one layer per epoch).
+    skip_failed_epochs: by default an epoch that cannot be computed (after one retry) stops the run with a RuntimeError,
+    so a finished run always holds every requested epoch; True restores the behaviour of versions up to 1.5.0: the epoch
+    is left out, listed in metadata.json (skipped_epochs) and in the returned dict.
     Returns a dict with the series B, four-class maps K4, probabilities P, extent mask M and tables.
     """
     mode = {"gotowy": "pretrained", "lokalny": "local"}.get(mode, mode)
@@ -125,8 +128,17 @@ def run(geom, epochs=None, mode="pretrained", threshold=0.65, out_dir="results",
         step(f"epoch {t} ({i}/{len(epochs)})")
         try:
             F, info, N = epoch_features(t)
-        except Exception as e:
-            log(f"  epoch {t} skipped: {e}"); continue
+        except Exception as e1:
+            log(f"  epoch {t} failed ({e1}); retrying once")
+            try:
+                F, info, N = epoch_features(t)
+            except Exception as e:
+                if skip_failed_epochs:
+                    log(f"  epoch {t} skipped: {e}"); continue
+                raise RuntimeError(f"epoch {t} could not be computed: {e}. The run was stopped and no series was written. "
+                                   "Run again with the same output folder (stored features of finished epochs are reused), "
+                                   "leave the epoch out of the list, or allow a series without it "
+                                   "(--skip-failed-epochs, skip_failed_epochs=True).") from e
         P[t] = model.predict(rf2, F)[i_built]
         p4 = model.predict(rf4, F)
         cl = np.array(rf4.classes_)

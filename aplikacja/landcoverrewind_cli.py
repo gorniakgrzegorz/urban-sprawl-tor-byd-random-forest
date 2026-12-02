@@ -29,6 +29,7 @@ p.add_argument("--max-area", type=float, default=2500, help="refuse larger areas
 p.add_argument("--lang", choices=["en", "pl"], default="en", help="language of figure labels")
 p.add_argument("--out", default="results", help="output folder (features are cached in OUT/cache)")
 p.add_argument("--no-vector", action="store_true", help="do not write land_cover_4class.gpkg (land cover as polygons, one layer per epoch)")
+p.add_argument("--skip-failed-epochs", action="store_true", help="leave out an epoch that cannot be computed instead of stopping; the run then ends with exit code 2 and lists the epoch in metadata.json")
 p.add_argument("--population", nargs="+", metavar="FILE", help="SDG 11.3.1: population grid, one file with two columns or two files")
 p.add_argument("--pop-fields", nargs=2, metavar=("FIELD_T0", "FIELD_T1"), default=["tot", "tot"])
 p.add_argument("--pop-id", default="code", help="cell identifier (joins two population files; kept in the output)")
@@ -64,7 +65,7 @@ try:
     if a.population:  # check the population files before the long run
         population.read_population(a.population, a.pop_fields, a.pop_id if len(a.population) == 2 else None)
     geom = Geometry(shape, "EPSG:4326")
-    res = pipeline.run(geom, a.epochs, a.mode, a.threshold, a.out, a.crs, a.max_cloud, lang=a.lang, vector_output=not a.no_vector,
+    res = pipeline.run(geom, a.epochs, a.mode, a.threshold, a.out, a.crs, a.max_cloud, lang=a.lang, vector_output=not a.no_vector, skip_failed_epochs=a.skip_failed_epochs,
                        progress=lambda u, step: print(f"[{int(round(100 * u)):3d}%] {step}", flush=True))
     if a.population:
         cells, summary = pipeline.run_sdg(res, a.population, a.pop_fields, a.pop_years, a.pop_id, a.lcr_form, a.lang,
@@ -73,3 +74,6 @@ try:
 except (RuntimeError, ValueError, FileNotFoundError) as e:
     print(f"error: {e}", file=sys.stderr)
     sys.exit(1)
+if res["skipped"]:
+    print(f"warning: epochs {res['skipped']} could not be computed and are missing from the results", file=sys.stderr)
+    sys.exit(2)

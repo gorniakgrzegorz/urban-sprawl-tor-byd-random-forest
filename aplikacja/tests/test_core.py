@@ -383,3 +383,39 @@ def test_clear_observation_count(monkeypatch):
     assert info["observation_days"] == 4 and info["observation_days_with_data"] == 3
     assert info["days_without_data"] == ["1990-07-11"]
     assert len(features.epoch_features(1990, gb, log=lambda *_: None)) == 2
+
+
+def test_failed_epoch_stops_the_run(tmp_path, monkeypatch):
+    """An epoch that cannot be computed is retried once; then the run stops unless skipping is requested."""
+    import json
+    from odc.geo.geom import box
+    rng = np.random.default_rng(2)
+    calls = {"n": 0, "fail": 2}
+
+    def flaky_features(t, gb, log=print, max_cloud=70, **_):
+        if t == 2000:
+            calls["n"] += 1
+            if calls["n"] <= calls["fail"]:
+                raise OSError("file vanished")
+        info = {"epoch": t, "scenes": 1, "scene_ids": ["S1"], "observation_days": 1, "observation_days_with_data": 1, "days_without_data": []}
+        return rng.random((len(features.NAMES), *gb.shape), dtype="float32"), info, np.full(gb.shape, 3, "uint16")
+
+    def fake_mask(gb, log=print, loaded=None, **_):
+        if loaded is not None:
+            loaded[:] = [2017, 2023]
+        return np.ones(gb.shape, bool)
+
+    monkeypatch.setattr(features, "epoch_features", flaky_features)
+    monkeypatch.setattr(series, "extent_mask", fake_mask)
+    geom = box(18.60, 53.00, 18.62, 53.01, "EPSG:4326")
+    kw = dict(crs="EPSG:2180", log=lambda *_: None, vector_output=False)
+    with pytest.raises(RuntimeError, match="epoch 2000 could not be computed"):
+        pipeline.run(geom, [1990, 2000, 2025], out_dir=tmp_path / "a", **kw)
+    assert not (tmp_path / "a" / "metadata.json").exists()                     # no results of an incomplete series
+    calls.update(n=0, fail=2)
+    r = pipeline.run(geom, [1990, 2000, 2025], out_dir=tmp_path / "b", skip_failed_epochs=True, **kw)
+    assert r["skipped"] == [2000]
+    assert json.loads((tmp_path / "b" / "metadata.json").read_text(encoding="utf-8"))["skipped_epochs"] == [2000]
+    calls.update(n=0, fail=1)                                                  # a transient error: the retry succeeds
+    r = pipeline.run(geom, [1990, 2000, 2025], out_dir=tmp_path / "c", **kw)
+    assert r["skipped"] == [] and sorted(r["B"]) == [1990, 2000, 2025]
