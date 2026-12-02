@@ -1,4 +1,5 @@
 {
+ "_note": "Side check, not used in the article. Series A is read here from the authors' Earth Engine assets (stack v3), whose built-up area differs from the series A rasters of the Zenodo deposit 10.5281/zenodo.24155226 used by eval_series.py (Torun 1985: 2980.5 ha against 3047.0 ha); the series of the tool is identical in both comparisons (3709.8 ha). The article reports the comparison with the deposited rasters (series_eval.json).",
  "torun": {
   "asset": "projects/tor-byd--urbansprawl-1985-2025/assets/tor_stos_masek_30m_1985_2025_rf_a67b95fe_v3",
   "bands": [
