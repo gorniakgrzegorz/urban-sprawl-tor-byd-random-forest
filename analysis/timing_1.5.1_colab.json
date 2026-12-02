@@ -1,0 +1,213 @@
+{
+ "machine": "Google Colab virtual machine, 2 CPUs, 13.6 GB RAM, data read over the network, eight download threads",
+ "environment": {
+  "landcoverrewind": "1.5.1",
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "rasterio": "1.5.2",
+  "numpy": "2.4.6",
+  "cpu_count": 2,
+  "mem_total_gb": 13.6,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "gee_project": "tor-byd--urbansprawl-1985-2025",
+  "commit": "b286ec9b9d522b7bbaacb8d1c5c176929260e303"
+ },
+ "note": "Runs with skipped epochs are invalid for timing: the 2025 epoch failed on a file error of the mounted Google Drive and the command line still returned exit code 0.",
+ "runs": [
+  {
+   "site": "brno",
+   "rep": 1,
+   "rc": 0,
+   "seconds": 525.7,
+   "peak_rss_mb": 1407,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "brno",
+   "rep": 2,
+   "rc": 0,
+   "seconds": 618.6,
+   "peak_rss_mb": 1392,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "brno",
+   "rep": 3,
+   "rc": 0,
+   "seconds": 542.6,
+   "peak_rss_mb": 1394,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "bydgoszcz",
+   "rep": 1,
+   "rc": 0,
+   "seconds": 1425.9,
+   "peak_rss_mb": 4092,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "bydgoszcz",
+   "rep": 2,
+   "rc": 0,
+   "seconds": 1247.5,
+   "peak_rss_mb": 4139,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "bydgoszcz",
+   "rep": 3,
+   "rc": 0,
+   "seconds": 1394.2,
+   "peak_rss_mb": 4106,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "olsztyn",
+   "rep": 1,
+   "rc": 0,
+   "seconds": 475.4,
+   "peak_rss_mb": 1222,
+   "skipped_epochs": [
+    2025
+   ],
+   "valid": false
+  },
+  {
+   "site": "olsztyn",
+   "rep": 2,
+   "rc": 0,
+   "seconds": 665.2,
+   "peak_rss_mb": 1387,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "olsztyn",
+   "rep": 3,
+   "rc": 0,
+   "seconds": 682.1,
+   "peak_rss_mb": 1375,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "opole",
+   "rep": 1,
+   "rc": 0,
+   "seconds": 700.6,
+   "peak_rss_mb": 1300,
+   "skipped_epochs": [
+    2025
+   ],
+   "valid": false
+  },
+  {
+   "site": "opole",
+   "rep": 2,
+   "rc": 0,
+   "seconds": 565.7,
+   "peak_rss_mb": 1360,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "opole",
+   "rep": 3,
+   "rc": 0,
+   "seconds": 574.4,
+   "peak_rss_mb": 1360,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "rzeszow",
+   "rep": 1,
+   "rc": 0,
+   "seconds": 520.5,
+   "peak_rss_mb": 1237,
+   "skipped_epochs": [
+    2025
+   ],
+   "valid": false
+  },
+  {
+   "site": "rzeszow",
+   "rep": 2,
+   "rc": 0,
+   "seconds": 596.8,
+   "peak_rss_mb": 1231,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "rzeszow",
+   "rep": 3,
+   "rc": 0,
+   "seconds": 520.6,
+   "peak_rss_mb": 1239,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "torun",
+   "rep": 1,
+   "rc": 0,
+   "seconds": 862.8,
+   "peak_rss_mb": 2095,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "torun",
+   "rep": 2,
+   "rc": 0,
+   "seconds": 731.9,
+   "peak_rss_mb": 2082,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "torun",
+   "rep": 3,
+   "rc": 0,
+   "seconds": 826.9,
+   "peak_rss_mb": 2070,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "zielona_gora",
+   "rep": 1,
+   "rc": 0,
+   "seconds": 369.4,
+   "peak_rss_mb": 1257,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "zielona_gora",
+   "rep": 2,
+   "rc": 0,
+   "seconds": 356.2,
+   "peak_rss_mb": 1207,
+   "skipped_epochs": [],
+   "valid": true
+  },
+  {
+   "site": "zielona_gora",
+   "rep": 3,
+   "rc": 0,
+   "seconds": 361.3,
+   "peak_rss_mb": 1242,
+   "skipped_epochs": [],
+   "valid": true
+  }
+ ]
+}

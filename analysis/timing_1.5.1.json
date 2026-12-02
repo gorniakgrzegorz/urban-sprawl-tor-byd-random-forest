@@ -21,6 +21,24 @@
   "bydgoszcz_175.8km2": {
    "seconds": 871.8,
    "peak_rss_mb": 4137
+  },
+  "olsztyn_100.5km2": {
+   "seconds": 539.7,
+   "peak_rss_mb": 1273,
+   "date": "2026-12-02",
+   "commit": "b286ec9"
+  },
+  "opole_100.5km2": {
+   "seconds": 415.7,
+   "peak_rss_mb": 1224,
+   "date": "2026-12-02",
+   "commit": "b286ec9"
+  },
+  "rzeszow_100.4km2": {
+   "seconds": 370.8,
+   "peak_rss_mb": 1122,
+   "date": "2026-12-02",
+   "commit": "b286ec9"
   }
  },
  "polygon_export_of_finished_run": {
