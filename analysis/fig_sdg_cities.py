@@ -1,5 +1,5 @@
 """Figure 5 of the manuscript: SDG indicator 11.3.1 in Torun and Bydgoszcz (2011-2021) from the Land Cover Rewind
-series and the GUS NSP 1 km grids. Maps carry EPSG:2180 coordinates, a scale bar and a north arrow.
+series and the GUS NSP 1 km grids. Maps carry geographic coordinates (ETRS89; degrees, minutes, seconds), a scale bar and a north arrow.
 Usage: python fig_sdg_cities.py RUN_DIR_TORUN RUN_DIR_BYDGOSZCZ OUT_STEM"""
 import sys, json, pathlib, numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -12,7 +12,9 @@ from matplotlib.ticker import FuncFormatter, MultipleLocator
 from rasterio import features as rf
 from shapely.geometry import shape
 from shapely.ops import unary_union
+from pyproj import Transformer
 from landcoverrewind import population, viz
+TO_GEO = Transformer.from_crs(2180, 4258, always_xy=True)
 
 NSP = str(ROOT.parent / "dane_nsp" / "nsp_{}_wycinek_oba_miasta.gpkg")
 AXIS_LIMIT = {"Toruń": 8.0, "Bydgoszcz": 5.0}  # %/year
@@ -40,14 +42,22 @@ for row, (name, d) in enumerate(run.items()):
     gpd.GeoSeries([geom], crs=2180).boundary.plot(ax=m, color="black", linewidth=0.8)
     x0, y0, x1, y1 = c.total_bounds; pad = 1500
     m.set_xlim(x0 - pad, x1 + pad); m.set_ylim(y0 - pad, y1 + pad); m.set_aspect("equal")
-    km = FuncFormatter(lambda v, _: f"{v / 1000:.0f}")
-    m.xaxis.set_major_locator(MultipleLocator(5000)); m.yaxis.set_major_locator(MultipleLocator(5000))
-    m.xaxis.set_major_formatter(km); m.yaxis.set_major_formatter(km)
-    m.tick_params(direction="in", length=3, labelsize=6.5, top=True, right=True)
-    m.set_xlabel("Easting, EPSG:2180 [km]", fontsize=7); m.set_ylabel("Northing, EPSG:2180 [km]", fontsize=7)
+    # frame in geographic coordinates (ETRS89, EPSG:4258): degrees, minutes, seconds
+    xa, xb = m.get_xlim(); ya, yb = m.get_ylim()
+    xs = np.linspace(xa, xb, 400); ys = np.linspace(ya, yb, 400)
+    lon_b, _ = TO_GEO.transform(xs, np.full_like(xs, ya)); _, lat_l = TO_GEO.transform(np.full_like(ys, xa), ys)
+    def dms(v, hemi):
+        sec = int(round(v * 3600)); return f"{sec // 3600}°{sec % 3600 // 60:02d}′{sec % 60:02d}″{hemi}"
+    def ticks(vals, step_min):
+        k = np.arange(np.ceil(vals.min() * 60 / step_min), np.floor(vals.max() * 60 / step_min) + 1)
+        return k * step_min / 60
+    lt, pt = ticks(lon_b, 5), ticks(lat_l, 3)
+    m.set_xticks(np.interp(lt, lon_b, xs)); m.set_xticklabels([dms(v, "E") for v in lt])
+    m.set_yticks(np.interp(pt, lat_l, ys)); m.set_yticklabels([dms(v, "N") for v in pt], rotation=90, va="center")
+    m.tick_params(direction="in", length=3, labelsize=6)
+    m.set_xlabel(""); m.set_ylabel("")
     for sp in m.spines.values(): sp.set_linewidth(0.6)
     # scale bar and north arrow in the lower left corner, inside the frame
-    xa, xb = m.get_xlim(); ya, yb = m.get_ylim()
     bx, by = xa + 0.03 * (xb - xa), ya + 0.04 * (yb - ya)
     m.plot([bx, bx + 2000], [by, by], color="black", lw=2.5, solid_capstyle="butt")
     m.text(bx + 1000, by + 0.015 * (yb - ya), "2 km", ha="center", va="bottom", fontsize=6.5)
@@ -67,7 +77,7 @@ for row, (name, d) in enumerate(run.items()):
     summary[name]["points_outside_axes"] = int(((full.pgr.abs() * 100 > lim) | (full.lcr * 100 > lim)).sum())
 L = viz.SDG_TEXT["en"]["cls"]
 fig.legend(handles=[Patch(fc=viz.SDG_COLORS[i], ec="#9e9e9e", label=L[i]) for i in range(7)], loc="lower center", ncol=2, fontsize=7, frameon=False)
-fig.subplots_adjust(left=0.08, right=0.985, top=0.96, bottom=0.185, hspace=0.32, wspace=0.24)
+fig.subplots_adjust(left=0.065, right=0.985, top=0.96, bottom=0.185, hspace=0.32, wspace=0.24)
 for ext in ("png", "pdf", "svg", "eps"): fig.savefig(f"{stem}.{ext}", dpi=300)
 json.dump(summary, open(f"{stem}.json", "w"), indent=1)
 print(json.dumps({k: {q: v[q] for q in ("population_t0", "population_t1", "built_t0_ha", "built_t1_ha", "lcrpgr", "cells_full", "cells_below_min_pop", "cells_with_ratio", "points_outside_axes")} for k, v in summary.items()}, indent=1))
