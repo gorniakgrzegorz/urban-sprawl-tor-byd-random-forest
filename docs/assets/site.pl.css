@@ -220,5 +220,6 @@ table.dane th:first-child,table.dane td:first-child{text-align:left}table.dane t
 .stopka-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;padding:0;list-style:none;font-size:15px}
 nav.top a[aria-current]{border-bottom-color:var(--yellow);background:var(--blue-d)}
 .nw{white-space:nowrap}
+.kino img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:2px solid var(--blue);cursor:zoom-in}
 @media(max-width:640px){.pagehead{padding:22px 0 30px}.figlist{columns:1}nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav.top a{white-space:nowrap;flex:0 0 auto}}
 section[data-first]{padding-top:56px}

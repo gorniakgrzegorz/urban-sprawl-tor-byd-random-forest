@@ -53,6 +53,7 @@ table.dane th:first-child,table.dane td:first-child{text-align:left}table.dane t
 .stopka-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;padding:0;list-style:none;font-size:15px}
 nav.top a[aria-current]{border-bottom-color:var(--yellow);background:var(--blue-d)}
 .nw{white-space:nowrap}
+.kino img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:2px solid var(--blue);cursor:zoom-in}
 @media(max-width:640px){.pagehead{padding:22px 0 30px}.figlist{columns:1}nav.top .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav.top a{white-space:nowrap;flex:0 0 auto}}
 """
 
@@ -486,6 +487,29 @@ def build_lang(lang):
     return src, out
 
 
+def stills_for_missing_videos(page, lang):
+    """Gdy pliku MP4 nie ma w docs/, zamiast niedziałającego odtwarzacza pokazuje kadr (plakat) filmu."""
+    from PIL import Image
+    hit = [0]
+
+    def rep(m):
+        tag = m.group(0)
+        srcm = re.search(r'<source[^>]*src="(/assets/[^"]+)"', tag)
+        post = re.search(r'poster="(/assets/[^"]+)"', tag)
+        if not srcm or not post or os.path.exists(os.path.join(DOCS, srcm.group(1).lstrip("/"))):
+            return tag
+        lab = re.search(r'aria-label="([^"]*)"', tag)
+        lab = lab.group(1) if lab else ""
+        w, h = Image.open(os.path.join(DOCS, post.group(1).lstrip("/"))).size
+        hit[0] += 1
+        return '<a class="lb" href="%s" data-cap="%s"><img decoding="async" loading="lazy" src="%s" width="%d" height="%d" alt="%s"></a>' % (post.group(1), lab, post.group(1), w, h, lab)
+    page = re.sub(r"<video\b.*?</video>", rep, page, flags=re.S)
+    if hit[0]:
+        note = "Filmy są chwilowo niedostępne; poniżej pokazano kadry z animacji." if lang == "pl" else "The videos are temporarily unavailable; stills from the animations are shown below."
+        page = page.replace('<div class="kino">', '<p class="notka">%s</p>\n<div class="kino">' % note, 1)
+    return page
+
+
 def webp_wrap(page):
     def rep(m):
         tag = m.group(0)
@@ -506,7 +530,7 @@ def main():
     for lang in ("pl", "en"):
         src, pages = build_lang(lang)
         for k, p in pages.items():
-            p = webp_wrap(p)
+            p = webp_wrap(stills_for_missing_videos(p, lang))
             write(PATH[k][lang].lstrip("/") + "index.html", p)
             allp[(k, lang)] = p
         # 404 (tylko raz, dwujęzyczna lista)
