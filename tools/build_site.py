@@ -157,7 +157,7 @@ def js_for(src):
 def home_redirect_js(lang):
     p = {k: PATH[k][lang] for k in PATH}
     rules = [
-        (r"^(aplikacja|grudziadz)$", p["app"]), (r"^python$", p["python"]), (r"^(proces|jak)$", p["method"]),
+        (r"^(aplikacja|grudziadz)$", p["app"]), (r"^python$", p["python"]), (r"^jak$", p["method"]),
         (r"^slowniczek$", p["glossary"]), (r"^ludnosc$", p["sdg"]), (r"^ryciny$", p["figs"]),
         (r"^srs?\d", p["figs_rec"]), (r"^lups?\d", p["figs_sub"]), (r"^(at\d|atlas$)", p["figs_atlas"]),
         (r"^dane$", p["data"]), (r"^(bibliografia|bibd|bib|ref-)", p["refs"]),
@@ -318,7 +318,7 @@ def build_lang(lang):
 
     # strona główna
     cards_home = cards(lang, [k for k in X.NAV], t["cards_h"], t["cards_sub"], cls="alt")
-    bodies["home"] = src.hero + '\n<main id="tresc">\n' + S["pobierz"] + S["projekt"] + cards_home + re.sub(r'^(<section[^>]*?) class="alt"', r"\1", S["animacje"]) + S["wykres"].replace("<section", '<section class="alt"', 1) + src.final_cta + "\n</main>"
+    bodies["home"] = src.hero + '\n<main id="tresc">\n' + S["pobierz"] + S["projekt"] + re.sub(r'^<section', '<section class="alt"', S["proces"]) + cards_home.replace('<section class="alt">', "<section>", 1) + S["animacje"] + S["wykres"] + src.final_cta + "\n</main>"
 
     f, ld = faq_html(lang, "app")
     bodies["app"] = drop_h2(S["aplikacja"]) + f + cards(lang, ["qgis", "python", "sdg", "method"], t["more_h"])
@@ -371,9 +371,13 @@ def build_lang(lang):
     whole = {"aplikacja": "app", "python": "python", "proces": "method", "slowniczek": "glossary", "ludnosc": "sdg",
              "ryciny": "figs", "dane": "data", "bibliografia": "refs", "pobierz": "home", "projekt": "home"}
 
+    page_ids = {k: set(re.findall(r'\sid="([^"]+)"', b)) for k, b in bodies.items()}
+
     def fix(b, cur):
         def rep(m):
             i = m.group(1)
+            if i in page_ids[cur]:
+                return m.group(0)
             if i in whole and whole[i] != cur:
                 return 'href="%s"' % (PATH[whole[i]][lang] + ("#" + i if whole[i] == "home" else ""))
             tgt = idmap.get(i)
