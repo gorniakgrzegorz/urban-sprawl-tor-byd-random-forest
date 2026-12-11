@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Cover Rewind w Pythonie: pakiet i wiersz poleceń</title>
+<meta name="description" content="Mapy zabudowy 1985–2025 z Landsat w Pythonie: instalacja, wiersz poleceń landcoverrewind_cli.py i minimalny skrypt z pipeline.run. Kod MIT.">
+<meta name="author" content="Grzegorz Górniak, Mieczysław Kunz">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0050AA">
+<meta name="color-scheme" content="light">
+<meta name="google-site-verification" content="U3u3JNl56I4ewuNgc0cmYSFKx6cqGdDWJ08gZ4pkWew">
+<link rel="canonical" href="https://landcoverrewind.pl/python/">
+<link rel="alternate" hreflang="pl" href="https://landcoverrewind.pl/python/">
+<link rel="alternate" hreflang="en" href="https://landcoverrewind.pl/en/python/">
+<link rel="alternate" hreflang="x-default" href="https://landcoverrewind.pl/en/python/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Land Cover Rewind">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://landcoverrewind.pl/python/">
+<meta property="og:title" content="Land Cover Rewind w Pythonie: pakiet i wiersz poleceń">
+<meta property="og:description" content="Mapy zabudowy 1985–2025 z Landsat w Pythonie: instalacja, wiersz poleceń landcoverrewind_cli.py i minimalny skrypt z pipeline.run. Kod MIT.">
+<meta property="og:image" content="https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg">
+<meta property="og:image:width" content="1320">
+<meta property="og:image:height" content="726">
+<meta property="og:image:alt" content="Mapa zabudowy Torunia i Bydgoszczy w 2025 r. z danych Landsat (Land Cover Rewind)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Land Cover Rewind w Pythonie: pakiet i wiersz poleceń">
+<meta name="twitter:description" content="Mapy zabudowy 1985–2025 z Landsat w Pythonie: instalacja, wiersz poleceń landcoverrewind_cli.py i minimalny skrypt z pipeline.run. Kod MIT.">
+<meta name="twitter:image" content="https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.pl.css?v=8aa37961">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://landcoverrewind.pl/#umk","name":"Nicolaus Copernicus University in Toruń, Faculty of Earth Sciences and Spatial Management","alternateName":"Uniwersytet Mikołaja Kopernika w Toruniu, Wydział Nauk o Ziemi i Gospodarki Przestrzennej"},{"@type":"Person","@id":"https://orcid.org/0009-0009-9248-8018","name":"Grzegorz Górniak","affiliation":{"@id":"https://landcoverrewind.pl/#umk"},"sameAs":"https://orcid.org/0009-0009-9248-8018"},{"@type":"Person","@id":"https://orcid.org/0000-0002-3334-5238","name":"Mieczysław Kunz","affiliation":{"@id":"https://landcoverrewind.pl/#umk"},"sameAs":"https://orcid.org/0000-0002-3334-5238"},{"@type":"WebSite","@id":"https://landcoverrewind.pl/#website","url":"https://landcoverrewind.pl/","name":"Land Cover Rewind","alternateName":["Land Cover Rewind: Toruń i Bydgoszcz 1985–2025","urban-sprawl-tor-byd-random-forest"],"inLanguage":["pl","en"],"publisher":{"@id":"https://landcoverrewind.pl/#umk"}},{"@type":"WebPage","@id":"https://landcoverrewind.pl/python/","url":"https://landcoverrewind.pl/python/","name":"Land Cover Rewind w Pythonie: pakiet i wiersz poleceń","description":"Mapy zabudowy 1985–2025 z Landsat w Pythonie: instalacja, wiersz poleceń landcoverrewind_cli.py i minimalny skrypt z pipeline.run. Kod MIT.","inLanguage":"pl","isPartOf":{"@id":"https://landcoverrewind.pl/#website"},"author":[{"@id":"https://orcid.org/0009-0009-9248-8018"},{"@id":"https://orcid.org/0000-0002-3334-5238"}],"dateModified":"2026-12-11","primaryImageOfPage":"https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg","image":{"@type":"ImageObject","url":"https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg","width":1320,"height":726,"caption":"Mapa zabudowy Torunia i Bydgoszczy w 2025 r. z danych Landsat (Land Cover Rewind)"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://landcoverrewind.pl/"},{"@type":"ListItem","position":2,"name":"Python","item":"https://landcoverrewind.pl/python/"}]}},{"@type":"SoftwareSourceCode","name":"Reconstructing built-up land in Toruń and Bydgoszcz (Poland) 1975–2025 from Landsat with a Dynamic World-trained Random Forest: code and result data","version":"3.2","datePublished":"2026-11-09","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/gorniakgrzegorz/urban-sprawl-tor-byd-random-forest","identifier":"https://doi.org/10.5281/zenodo.24076408","author":[{"@id":"https://orcid.org/0009-0009-9248-8018"},{"@id":"https://orcid.org/0000-0002-3334-5238"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<div id="postep" aria-hidden="true"></div>
+<div class="masthead"><div class="wrap">
+<a class="brand" href="/">Toruń i Bydgoszcz 1985–2025<span>suburbanizacja w archiwum Landsat</span></a>
+<span class="langsw" role="navigation" aria-label="Language"><a aria-current="page" lang="pl">PL</a><a href="/en/python/" hreflang="en" title="English version" lang="en">EN</a></span>
+<a class="btn-main" href="https://doi.org/10.5281/zenodo.24332551" target="_blank" rel="noopener">Pobierz aplikację</a>
+</div></div>
+<nav class="top" aria-label="Podstrony"><div class="wrap"><a href="/aplikacja/">Aplikacja</a><a href="/wtyczka-qgis/">Wtyczka QGIS</a><a href="/python/" aria-current="page">Python</a><a href="/metoda/">Metoda</a><a href="/sdg-11-3-1/">SDG 11.3.1</a><a href="/torun/">Toruń</a><a href="/bydgoszcz/">Bydgoszcz</a><a href="/ryciny/">Ryciny</a><a href="/slowniczek/">Słowniczek</a><a href="/dane/">Dane i kod</a><a href="/bibliografia/">Bibliografia</a></div></nav>
+<header class="pagehead"><div class="wrap"><nav class="okruszki" aria-label="Ścieżka nawigacji"><ol><li><a href="/">Strona główna</a></li><li aria-current="page">Python</li></ol></nav><h1>Land Cover Rewind w Pythonie i w wierszu poleceń</h1><p class="lead">Całą procedurę Land Cover Rewind można uruchomić skryptem Pythona albo poleceniem landcoverrewind_cli.py, bez interfejsu graficznego. Pakiet ma licencję MIT i czyta dane Landsat anonimowo z Microsoft Planetary Computer. Obszar podaje się jako plik GPKG, GeoJSON lub SHP albo jako prostokąt współrzędnych.</p></div></header>
+<main id="tresc">
+<section data-first id="python" class="alt"><div class="wrap">
+<p class="sub">Całą procedurę można uruchomić skryptem albo z wiersza poleceń, bez interfejsu graficznego. Pakiet jest otwarty (licencja MIT) i czyta dane anonimowo z Microsoft Planetary Computer.</p>
+<div class="cols">
+<div class="box"><h3>Instalacja</h3>
+<pre>cd aplikacja
+pip install -r requirements.txt</pre>
+<h3 style="margin-top:18px">Wiersz poleceń</h3>
+<pre>python landcoverrewind_cli.py \
+  --file obszar.gpkg --epochs 1990 2005 2025 --out wyniki</pre>
+<p class="notka"><strong>Wtyczka QGIS:</strong> W folderze <code>qgis_plugin/</code> repozytorium jest wtyczka QGIS „Land Cover Rewind”: uruchamia tę samą procedurę dla zaznaczonej warstwy wektorowej i wczytuje wyniki jako gotowe, opisane warstwy: rastry i poligony pokrycia terenu (wtyczka 1.2.0).</p>
+</div>
+<div class="box"><h3>Minimalny skrypt</h3>
+<pre>import geopandas as gpd
+from shapely.validation import make_valid
+from odc.geo.geom import Geometry
+from landcoverrewind import pipeline
+
+gdf = gpd.read_file("obszar.gpkg")
+geom = Geometry(make_valid(gdf.to_crs(4326).union_all()),
+                "EPSG:4326")
+
+wynik = pipeline.run(geom, epochs=[1990, 2005, 2025],
+                     mode="pretrained", out_dir="wyniki")
+print(wynik["out_dir"])</pre>
+</div>
+</div>
+</div></section><section class=""><div class="wrap"><h2>Zobacz także</h2><div class="karty"><a class="karta" href="/aplikacja/"><b>Aplikacja</b><span>Pobranie, uruchomienie w Windows, ograniczenia i porównanie z serią projektu.</span></a><a class="karta" href="/wtyczka-qgis/"><b>Wtyczka QGIS</b><span>Wymagania, instalacja z pliku ZIP i sześć kroków pracy w QGIS.</span></a><a class="karta" href="/dane/"><b>Dane i kod</b><span>Rekordy Zenodo, repozytorium, dane wejściowe, manuskrypty, wzór cytowania.</span></a></div></div></section>
+</main>
+<footer><div class="wrap stopka"><div><a class="logo-link" href="https://www.geo.umk.pl/kgik/" target="_blank" rel="noopener" title="Katedra Geoinformacji i Teledetekcji Środowiska UMK"><img decoding="async" class="logo" loading="lazy" src="/assets/logo_kgits_umk.svg" width="866" height="392" alt="Uniwersytet Mikołaja Kopernika w Toruniu, Katedra Geoinformacji i Teledetekcji Środowiska"></a></div><div>
+<ul class="stopka-nav" aria-label="Mapa strony"><li><a href="/">Strona główna</a></li><li><a href="/aplikacja/">Aplikacja</a></li><li><a href="/wtyczka-qgis/">Wtyczka QGIS</a></li><li><a href="/python/">Python</a></li><li><a href="/metoda/">Metoda</a></li><li><a href="/sdg-11-3-1/">SDG 11.3.1</a></li><li><a href="/torun/">Toruń</a></li><li><a href="/bydgoszcz/">Bydgoszcz</a></li><li><a href="/ryciny/">Ryciny</a></li><li><a href="/slowniczek/">Słowniczek</a></li><li><a href="/dane/">Dane i kod</a></li><li><a href="/bibliografia/">Bibliografia</a></li></ul>
+<p>© 2026 <a href="mailto:ggorniak@doktorant.umk.pl" title="Napisz do autora">Grzegorz Górniak</a><sup class="orcid"><a href="https://orcid.org/0009-0009-9248-8018" target="_blank" rel="noopener" title="ORCID: 0009-0009-9248-8018" aria-label="ORCID Grzegorz Górniak: 0009-0009-9248-8018"><img decoding="async" src="/assets/orcid.png" width="14" height="14" alt="" loading="lazy"></a></sup>, Mieczysław Kunz<sup class="orcid"><a href="https://orcid.org/0000-0002-3334-5238" target="_blank" rel="noopener" title="ORCID: 0000-0002-3334-5238" aria-label="ORCID Mieczysław Kunz: 0000-0002-3334-5238"><img decoding="async" src="/assets/orcid.png" width="14" height="14" alt="" loading="lazy"></a></sup> · Uniwersytet Mikołaja Kopernika w Toruniu<br>teksty strony CC BY 4.0, kod MIT.</p>
+<p>Dane: Landsat Collection 2 (U.S. Geological Survey); zmodyfikowane dane Copernicus Sentinel (2025); Dynamic World V1 (Google, World Resources Institute; CC BY 4.0); Impact Observatory/Esri 10 m Annual LULC (CC BY 4.0); CORINE Land Cover i Urban Atlas (Copernicus Land Monitoring Service, Europejska Agencja Środowiska); WSF Evolution (DLR; CC BY 4.0); siatki NSP 2011 i 2021 (Główny Urząd Statystyczny); Państwowy Rejestr Granic (GUGiK); Natural Earth.</p>
+<p>Kontakt: <a href="mailto:ggorniak@doktorant.umk.pl">ggorniak@doktorant.umk.pl</a></p>
+</div></div></footer>
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Powiększona rycina"><button id="lbclose" aria-label="Zamknij">×</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
+<div id="tip"></div>
+<script src="/assets/site.pl.js?v=11bb3e81" defer></script>
+</body>
+</html>

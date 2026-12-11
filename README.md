@@ -90,3 +90,7 @@ Kod: MIT (`LICENSE`). Tabele wynikowe, karty modeli, metadane i dane własne: CC
 Dane do cytowania są w `CITATION.cff` (na GitHubie przycisk „Cite this repository”). Prosimy o podanie wersji i DOI rekordu Zenodo.
 
 ---
+
+## Strona projektu (docs/)
+
+Strona https://landcoverrewind.pl jest generowana z plików `site_src/pl.html` i `site_src/en.html` skryptem `python tools/build_site.py` (teksty tytułów, opisów i FAQ: `tools/site_texts.py`; kopie WebP: `python tools/make_webp.py`). Plików w `docs/` nie należy poprawiać ręcznie.

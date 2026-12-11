@@ -1,0 +1,46 @@
+# Land Cover Rewind
+
+> Open project of the Nicolaus Copernicus University in Toruń (Grzegorz Górniak, Mieczysław Kunz): reconstruction of built-up land in Toruń and Bydgoszcz (Poland), 1985–2025, from the Landsat archive with a Random Forest classifier trained on Dynamic World 2025 labels, and a free tool (Land Cover Rewind) that runs the same workflow for any area without a Google account.
+
+Code licence: MIT. Data and site texts: CC BY 4.0. Tool DOI: 10.5281/zenodo.24332551. Raster data DOI: 10.5281/zenodo.24155226. Code and result data DOI: 10.5281/zenodo.24076776.
+
+## Pages (English)
+
+- [Land Cover Rewind](https://landcoverrewind.pl/en/)
+- [Land Cover Rewind: a tool for reconstructing built-up land from the Landsat archive](https://landcoverrewind.pl/en/app/): Free open-source tool: built-up and land cover maps 1985–2025 for any area from the Landsat archive. No Google account; GeoPackage and GeoTIFF output.
+- [Land Cover Rewind QGIS plugin](https://landcoverrewind.pl/en/qgis-plugin/): QGIS plugin (3.34+): built-up and land cover maps 1985–2025 for a polygon layer. Install from ZIP; results load as styled layers. No Google account.
+- [Land Cover Rewind in Python and on the command line](https://landcoverrewind.pl/en/python/): Built-up maps 1985–2025 from Landsat in Python: installation, the landcoverrewind_cli.py command line and a minimal script with pipeline.run. MIT code.
+- [Method: from a Landsat image to a built-up map series, 1985–2025](https://landcoverrewind.pl/en/method/): How the 1985–2025 built-up maps are made: Landsat composites, Dynamic World 2025 labels, Random Forest, the extent constraint and irreversibility rule.
+- [SDG indicator 11.3.1: built-up land and population](https://landcoverrewind.pl/en/sdg-11-3-1/): SDG indicator 11.3.1: land consumption rate against population growth rate. Results for Toruń and Bydgoszcz, 2011–2021, and how to compute it for your area.
+- [Built-up land in Toruń and its suburban zone, 1985–2025](https://landcoverrewind.pl/en/torun/): How built-up land grew in Toruń (Poland) and its suburban zone, 1985–2025: hectares every five years, SDG indicator 11.3.1 and maps from Landsat.
+- [Built-up land in Bydgoszcz and its suburban zone, 1985–2025](https://landcoverrewind.pl/en/bydgoszcz/): How built-up land grew in Bydgoszcz (Poland) and its suburban zone, 1985–2025: hectares every five years, SDG indicator 11.3.1 and maps from Landsat.
+- [Results in figures](https://landcoverrewind.pl/en/figures/): 56 project figures with descriptions: what each shows, how it was made and what follows from it. Series reconstruction, suburbanisation and a figure atlas.
+- [Glossary](https://landcoverrewind.pl/en/glossary/): Short definitions of the terms used on this site and in the Land Cover Rewind app: Landsat, 30 m pixel, composite, Random Forest, series A, F1 and more.
+- [Data, code and citation](https://landcoverrewind.pl/en/data/): Where to get the code, the GeoTIFF rasters and the Land Cover Rewind app (Zenodo, GitHub), which input data were used and how to cite the project.
+- [References](https://landcoverrewind.pl/en/references/): The 100 references of the project in alphabetical order: literature for the method, the figure descriptions and the app, with DOIs and a search box.
+- [Figures: reconstruction and validation of the built-up map series](https://landcoverrewind.pl/en/figures/reconstruction/): Figures on building the 1985–2025 built-up series: label transfer, study area, agreement with reference data, the static model, year of first detection.
+- [Figures: suburbanisation of Toruń and Bydgoszcz](https://landcoverrewind.pl/en/figures/suburbanisation/): Figures on the suburbanisation of Toruń and Bydgoszcz: land cover, epoch of first detection, built-up growth by zone, class transitions, concentration.
+- [Atlas of supplementary figures (A1–A25)](https://landcoverrewind.pl/en/figures/atlas/): 25 supplementary figures (A1–A25): directions and reach of expansion, distance from the centre, growth distribution, patch shape, population, barriers.
+
+## Strony (polski)
+
+- [Land Cover Rewind](https://landcoverrewind.pl/)
+- [Land Cover Rewind: aplikacja do odtwarzania zabudowy z archiwum Landsat](https://landcoverrewind.pl/aplikacja/): Bezpłatna aplikacja: mapy zabudowy i pokrycia terenu 1985–2025 dla dowolnego obszaru z archiwum Landsat. Bez konta Google, wynik w GeoPackage i GeoTIFF.
+- [Wtyczka QGIS Land Cover Rewind](https://landcoverrewind.pl/wtyczka-qgis/): Wtyczka QGIS (3.34+): mapy zabudowy i pokrycia terenu 1985–2025 dla warstwy poligonowej. Instalacja z pliku ZIP, wyniki jako ostylowane warstwy.
+- [Land Cover Rewind w Pythonie i w wierszu poleceń](https://landcoverrewind.pl/python/): Mapy zabudowy 1985–2025 z Landsat w Pythonie: instalacja, wiersz poleceń landcoverrewind_cli.py i minimalny skrypt z pipeline.run. Kod MIT.
+- [Metoda: od obrazu Landsat do serii map zabudowy 1985–2025](https://landcoverrewind.pl/metoda/): Jak powstają mapy zabudowy 1985–2025: kompozyty Landsat, etykiety Dynamic World 2025, Random Forest, więz zasięgu i reguła nieodwracalności. Osiem kroków.
+- [Wskaźnik SDG 11.3.1: zabudowa a ludność](https://landcoverrewind.pl/sdg-11-3-1/): Wskaźnik SDG 11.3.1: tempo przyrostu zabudowy wobec tempa zmian ludności. Wyniki dla Torunia i Bydgoszczy 2011–2021 i obliczenie dla własnego obszaru.
+- [Zabudowa Torunia i strefy podmiejskiej 1985–2025](https://landcoverrewind.pl/torun/): Jak rosła zabudowa Torunia i jego strefy podmiejskiej w latach 1985–2025: powierzchnie w hektarach co pięć lat, wskaźnik SDG 11.3.1 i mapy z Landsat.
+- [Zabudowa Bydgoszczy i strefy podmiejskiej 1985–2025](https://landcoverrewind.pl/bydgoszcz/): Jak rosła zabudowa Bydgoszczy i jej strefy podmiejskiej w latach 1985–2025: powierzchnie w hektarach co pięć lat, wskaźnik SDG 11.3.1 i mapy z Landsat.
+- [Wyniki w rycinach](https://landcoverrewind.pl/ryciny/): 56 rycin projektu z opisami: co przedstawia, jak powstała i co z niej wynika. Rekonstrukcja serii map, suburbanizacja i atlas rycin uzupełniających.
+- [Słowniczek pojęć](https://landcoverrewind.pl/slowniczek/): Krótkie definicje pojęć używanych na stronie i w aplikacji Land Cover Rewind: Landsat, piksel 30 m, kompozyt, Random Forest, seria A, F1 i inne.
+- [Dane, kod i cytowanie](https://landcoverrewind.pl/dane/): Gdzie pobrać kod, rastry GeoTIFF i aplikację Land Cover Rewind (Zenodo, GitHub), jakie dane wejściowe wykorzystano i jak cytować projekt.
+- [Bibliografia](https://landcoverrewind.pl/bibliografia/): 100 pozycji bibliografii projektu w układzie alfabetycznym: literatura metody, opisów rycin i aplikacji, z identyfikatorami DOI i wyszukiwarką.
+- [Ryciny: rekonstrukcja i walidacja serii map zabudowy](https://landcoverrewind.pl/ryciny/rekonstrukcja-zabudowy/): Ryciny o budowie serii map zabudowy 1985–2025: przenoszenie etykiet, obszar badań, zgodność z danymi referencyjnymi, model statyczny, rok pierwszej detekcji.
+- [Ryciny: suburbanizacja Torunia i Bydgoszczy](https://landcoverrewind.pl/ryciny/suburbanizacja/): Ryciny o suburbanizacji Torunia i Bydgoszczy: pokrycie terenu, epoka pierwszej detekcji, przyrost zabudowy w strefach, przejścia klas, koncentracja.
+- [Atlas rycin uzupełniających (A1–A25)](https://landcoverrewind.pl/ryciny/atlas/): 25 rycin uzupełniających (A1–A25): kierunki i zasięg ekspansji, odległość od centrum, rozkład przyrostu, kształt płatów, ludność, bariery i walidacja.
+
+## Repositories
+
+- [GitHub](https://github.com/gorniakgrzegorz/urban-sprawl-tor-byd-random-forest)
+- [Zenodo, tool](https://doi.org/10.5281/zenodo.24332551)

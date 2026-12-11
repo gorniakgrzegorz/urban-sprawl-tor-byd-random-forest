@@ -6,6 +6,7 @@ abstract: "Code (Google Colab notebook) and result data for reconstructing built
 version: "3.2"
 date-released: "2026-11-09"
 license: MIT
+url: "https://landcoverrewind.pl/"
 repository-code: "https://github.com/gorniakgrzegorz/urban-sprawl-tor-byd-random-forest"
 doi: 10.5281/zenodo.24076408
 authors:

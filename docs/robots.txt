@@ -1,3 +1,4 @@
+# Wszystkie roboty, w tym wyszukiwarki i asystenci AI (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended), mają dostęp do całej strony.
 User-agent: *
 Allow: /
 

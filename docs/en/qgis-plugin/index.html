@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Cover Rewind QGIS plugin: built-up land 1985–2025</title>
+<meta name="description" content="QGIS plugin (3.34+): built-up and land cover maps 1985–2025 for a polygon layer. Install from ZIP; results load as styled layers. No Google account.">
+<meta name="author" content="Grzegorz Górniak, Mieczysław Kunz">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0050AA">
+<meta name="color-scheme" content="light">
+<meta name="google-site-verification" content="U3u3JNl56I4ewuNgc0cmYSFKx6cqGdDWJ08gZ4pkWew">
+<link rel="canonical" href="https://landcoverrewind.pl/en/qgis-plugin/">
+<link rel="alternate" hreflang="pl" href="https://landcoverrewind.pl/wtyczka-qgis/">
+<link rel="alternate" hreflang="en" href="https://landcoverrewind.pl/en/qgis-plugin/">
+<link rel="alternate" hreflang="x-default" href="https://landcoverrewind.pl/en/qgis-plugin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Land Cover Rewind">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:url" content="https://landcoverrewind.pl/en/qgis-plugin/">
+<meta property="og:title" content="Land Cover Rewind QGIS plugin: built-up land 1985–2025">
+<meta property="og:description" content="QGIS plugin (3.34+): built-up and land cover maps 1985–2025 for a polygon layer. Install from ZIP; results load as styled layers. No Google account.">
+<meta property="og:image" content="https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg">
+<meta property="og:image:width" content="1320">
+<meta property="og:image:height" content="726">
+<meta property="og:image:alt" content="Built-up map of Toruń and Bydgoszcz in 2025 from Landsat data (Land Cover Rewind)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Land Cover Rewind QGIS plugin: built-up land 1985–2025">
+<meta name="twitter:description" content="QGIS plugin (3.34+): built-up and land cover maps 1985–2025 for a polygon layer. Install from ZIP; results load as styled layers. No Google account.">
+<meta name="twitter:image" content="https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.en.css?v=c8d16ccd">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://landcoverrewind.pl/#umk","name":"Nicolaus Copernicus University in Toruń, Faculty of Earth Sciences and Spatial Management","alternateName":"Uniwersytet Mikołaja Kopernika w Toruniu, Wydział Nauk o Ziemi i Gospodarki Przestrzennej"},{"@type":"Person","@id":"https://orcid.org/0009-0009-9248-8018","name":"Grzegorz Górniak","affiliation":{"@id":"https://landcoverrewind.pl/#umk"},"sameAs":"https://orcid.org/0009-0009-9248-8018"},{"@type":"Person","@id":"https://orcid.org/0000-0002-3334-5238","name":"Mieczysław Kunz","affiliation":{"@id":"https://landcoverrewind.pl/#umk"},"sameAs":"https://orcid.org/0000-0002-3334-5238"},{"@type":"WebSite","@id":"https://landcoverrewind.pl/#website","url":"https://landcoverrewind.pl/","name":"Land Cover Rewind","alternateName":["Land Cover Rewind: Toruń i Bydgoszcz 1985–2025","urban-sprawl-tor-byd-random-forest"],"inLanguage":["pl","en"],"publisher":{"@id":"https://landcoverrewind.pl/#umk"}},{"@type":"WebPage","@id":"https://landcoverrewind.pl/en/qgis-plugin/","url":"https://landcoverrewind.pl/en/qgis-plugin/","name":"Land Cover Rewind QGIS plugin: built-up land 1985–2025","description":"QGIS plugin (3.34+): built-up and land cover maps 1985–2025 for a polygon layer. Install from ZIP; results load as styled layers. No Google account.","inLanguage":"en","isPartOf":{"@id":"https://landcoverrewind.pl/#website"},"author":[{"@id":"https://orcid.org/0009-0009-9248-8018"},{"@id":"https://orcid.org/0000-0002-3334-5238"}],"dateModified":"2026-12-11","primaryImageOfPage":"https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg","image":{"@type":"ImageObject","url":"https://landcoverrewind.pl/assets/anim/klatki/built_2025.jpg","width":1320,"height":726,"caption":"Built-up map of Toruń and Bydgoszcz in 2025 from Landsat data (Land Cover Rewind)"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://landcoverrewind.pl/en/"},{"@type":"ListItem","position":2,"name":"QGIS plugin","item":"https://landcoverrewind.pl/en/qgis-plugin/"}]}}]}</script>
+</head>
+<body>
+<a class="skip" href="#tresc">Skip to content</a>
+<div id="postep" aria-hidden="true"></div>
+<div class="masthead"><div class="wrap">
+<a class="brand" href="/en/">Toruń and Bydgoszcz 1985–2025<span>urban sprawl in the Landsat archive</span></a>
+<span class="langsw" role="navigation" aria-label="Language"><a href="/wtyczka-qgis/" hreflang="pl" title="Wersja polska" lang="pl">PL</a><a aria-current="page" lang="en">EN</a></span>
+<a class="btn-main" href="https://doi.org/10.5281/zenodo.24332551" target="_blank" rel="noopener">Download the app</a>
+</div></div>
+<nav class="top" aria-label="Pages"><div class="wrap"><a href="/en/app/">App</a><a href="/en/qgis-plugin/" aria-current="page">QGIS plugin</a><a href="/en/python/">Python</a><a href="/en/method/">Method</a><a href="/en/sdg-11-3-1/">SDG 11.3.1</a><a href="/en/torun/">Toruń</a><a href="/en/bydgoszcz/">Bydgoszcz</a><a href="/en/figures/">Figures</a><a href="/en/glossary/">Glossary</a><a href="/en/data/">Data and code</a><a href="/en/references/">References</a></div></nav>
+<header class="pagehead"><div class="wrap"><nav class="okruszki" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li aria-current="page">QGIS plugin</li></ol></nav><h1>Land Cover Rewind QGIS plugin</h1><p class="lead">The Land Cover Rewind plugin (version 1.2.0, QGIS 3.34 or newer) runs the tool for a polygon layer or an area file and loads styled layers into the project: the built-up series, four-class land cover maps (rasters and GeoPackage polygons) and the first-detection map. Landsat data are read anonymously, with no Google account.</p></div></header>
+<main id="tresc">
+
+<section data-first><div class="wrap">
+<div class="cta badges" style="margin-bottom:34px"><a class="btn-main" href="https://github.com/gorniakgrzegorz/urban-sprawl-tor-byd-random-forest/raw/main/qgis_plugin/land_cover_rewind-1.2.0.zip">Download the plugin (ZIP, version 1.2.0)</a><a class="btn-ghost" href="/en/app/">Land Cover Rewind app</a><a class="tekst" href="https://github.com/gorniakgrzegorz/urban-sprawl-tor-byd-random-forest/tree/main/qgis_plugin" target="_blank" rel="noopener">Plugin code on GitHub</a></div>
+<div class="cols">
+<div class="box"><h2 class="h3">Requirements</h2>
+<ul><li>QGIS 3.34 or newer.</li>
+<li>Land Cover Rewind 1.5.0 or newer for the polygon layers (older versions give rasters only).</li>
+<li>A Python interpreter with the <code>landcoverrewind</code> dependencies installed. From the <code>aplikacja/</code> folder of the repository:</li></ul>
+<pre>python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt</pre>
+<ul><li>The path to <code>landcoverrewind_cli.py</code> (the <code>aplikacja/</code> folder of the repository).</li></ul>
+<p>The processing runs in the command-line tool in the interpreter you choose, so QGIS itself does not need the scientific libraries. The QGIS Python can be used only if the dependencies are installed there; a separate virtual environment is usually cleaner.</p></div>
+<div class="box"><h2 class="h3">Installation</h2>
+<ul><li>In QGIS: <i>Plugins → Manage and Install Plugins → Install from ZIP</i>, then choose the downloaded file, or</li>
+<li>copy the <code>land_cover_rewind</code> folder into the QGIS plugins directory (<code>…/QGIS3/profiles/default/python/plugins/</code>) and enable the plugin in the plugin manager.</li></ul>
+<p>The plugin interface is in Polish and English and follows the QGIS locale.</p></div>
+</div>
+<h2 style="margin-top:64px">How to use the plugin</h2>
+<div class="steps">
+<div class="step"><h3>Open the plugin window</h3><p>Menu <i>Raster → Land Cover Rewind</i>, or the toolbar icon.</p></div>
+<div class="step"><h3>Choose the area</h3><p>A polygon layer (optionally selected features only), a rectangle drawn on the map, or a GPKG, GeoJSON or SHP file. Start small: a few km² and a few epochs run in about a minute, and memory use grows with the area.</p></div>
+<div class="step"><h3>Set the parameters</h3><p>Epochs, mode (pretrained or local model), the built-up threshold and the maximum scene cloud cover.</p></div>
+<div class="step"><h3>Point to Python and the tool</h3><p>The Python interpreter and the path to <code>landcoverrewind_cli.py</code>; the plugin remembers both between sessions.</p></div>
+<div class="step"><h3>Run</h3><p>On success, styled layers are added to the project: the built-up series, the four-class maps (rasters and polygons from <code>land_cover_4class.gpkg</code>) and the first-detection map. The full output (GeoTIFFs, GeoPackage, charts, animations, <code>metadata.json</code>, <code>results.zip</code>) is written to the output folder.</p></div>
+<div class="step"><h3>If a year cannot be computed</h3><p>The run stops and the plugin names the year. Running again with the same output folder does not recompute finished years; the year can also be unticked.</p></div>
+</div>
+<p class="notka" style="margin-top:34px">The results approximate historical built-up land. Accuracy and limitations are described on the <a href="/en/app/">App</a> and <a href="/en/method/">Method</a> pages. Plugin licence: MIT.</p>
+</div></section><section class="alt"><div class="wrap"><h2>See also</h2><div class="karty"><a class="karta" href="/en/app/"><b>App</b><span>Download, running on Windows, limitations and comparison with the project series.</span></a><a class="karta" href="/en/python/"><b>Python</b><span>Installation, the CLI command and a minimal script.</span></a><a class="karta" href="/en/data/"><b>Data and code</b><span>Zenodo records, repository, input data, manuscripts, how to cite.</span></a></div></div></section>
+</main>
+<footer><div class="wrap stopka"><div><a class="logo-link" href="https://www.geo.umk.pl/kgik/" target="_blank" rel="noopener" title="Department of Geoinformation and Environmental Remote Sensing, NCU"><img decoding="async" class="logo" loading="lazy" src="/assets/logo_kgits_umk_en.svg" width="1017" height="392" alt="Nicolaus Copernicus University in Toruń, Department of Geoinformation and Environmental Remote Sensing"></a></div><div>
+<ul class="stopka-nav" aria-label="Site map"><li><a href="/en/">Home</a></li><li><a href="/en/app/">App</a></li><li><a href="/en/qgis-plugin/">QGIS plugin</a></li><li><a href="/en/python/">Python</a></li><li><a href="/en/method/">Method</a></li><li><a href="/en/sdg-11-3-1/">SDG 11.3.1</a></li><li><a href="/en/torun/">Toruń</a></li><li><a href="/en/bydgoszcz/">Bydgoszcz</a></li><li><a href="/en/figures/">Figures</a></li><li><a href="/en/glossary/">Glossary</a></li><li><a href="/en/data/">Data and code</a></li><li><a href="/en/references/">References</a></li></ul>
+<p>© 2026 <a href="mailto:ggorniak@doktorant.umk.pl" title="Write to the author">Grzegorz Górniak</a><sup class="orcid"><a href="https://orcid.org/0009-0009-9248-8018" target="_blank" rel="noopener" title="ORCID: 0009-0009-9248-8018" aria-label="ORCID Grzegorz Górniak: 0009-0009-9248-8018"><img decoding="async" src="/assets/orcid.png" width="14" height="14" alt="" loading="lazy"></a></sup>, Mieczysław Kunz<sup class="orcid"><a href="https://orcid.org/0000-0002-3334-5238" target="_blank" rel="noopener" title="ORCID: 0000-0002-3334-5238" aria-label="ORCID Mieczysław Kunz: 0000-0002-3334-5238"><img decoding="async" src="/assets/orcid.png" width="14" height="14" alt="" loading="lazy"></a></sup> · Nicolaus Copernicus University in Toruń<br>page texts CC BY 4.0, code MIT.</p>
+<p>Data: Landsat Collection 2 (U.S. Geological Survey); modified Copernicus Sentinel data (2025); Dynamic World V1 (Google, World Resources Institute; CC BY 4.0); Impact Observatory/Esri 10 m Annual LULC (CC BY 4.0); CORINE Land Cover and Urban Atlas (Copernicus Land Monitoring Service, European Environment Agency); WSF Evolution (DLR; CC BY 4.0); 2011 and 2021 census grids (Statistics Poland); State Register of Boundaries (GUGiK); Natural Earth.</p>
+<p>Contact: <a href="mailto:ggorniak@doktorant.umk.pl">ggorniak@doktorant.umk.pl</a></p>
+</div></div></footer>
+<div aria-label="Enlarged figure" aria-modal="true" class="lbox" id="lbox" role="dialog"><button aria-label="Close" id="lbclose">×</button><img alt="" id="lbimg"/><p id="lbcap"></p></div>
+<div id="tip"></div>
+<script src="/assets/site.en.js?v=522596ac" defer></script>
+</body>
+</html>
