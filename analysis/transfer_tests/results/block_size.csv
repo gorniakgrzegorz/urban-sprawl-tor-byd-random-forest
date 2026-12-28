@@ -1,0 +1,52 @@
+site,region,block_px,blocks,ci_lo,ci_hi,growth_err
+brno,Europe,17,408,1.388,5.491,3.392
+brno,Europe,33,121,0.749,5.981,3.392
+brno,Europe,65,36,0.227,7.049,3.392
+bydgoszcz,Europe,17,786,-7.912,-2.72,-5.253
+bydgoszcz,Europe,33,228,-9.359,-1.668,-5.253
+bydgoszcz,Europe,65,73,-10.292,-0.631,-5.253
+olsztyn,Europe,17,400,-34.47,-21.61,-27.481
+olsztyn,Europe,33,121,-37.399,-20.44,-27.481
+olsztyn,Europe,65,36,-45.964,-17.705,-27.481
+opole,Europe,17,424,-28.592,-18.393,-23.158
+opole,Europe,33,121,-30.506,-17.135,-23.158
+opole,Europe,65,36,-33.885,-15.928,-23.158
+rzeszow,Europe,17,400,-6.647,9.985,1.042
+rzeszow,Europe,33,121,-9.653,15.651,1.042
+rzeszow,Europe,65,36,-12.303,25.152,1.042
+torun,Europe,17,521,-9.491,-2.559,-6.042
+torun,Europe,33,158,-10.851,-1.295,-6.042
+torun,Europe,65,48,-12.787,0.376,-6.042
+zielona_gora,Europe,17,400,-16.806,-5.915,-10.623
+zielona_gora,Europe,33,121,-19.963,-4.188,-10.623
+zielona_gora,Europe,65,36,-25.094,-3.067,-10.623
+calgary,"North America, centre",17,424,11.629,16.528,14.065
+calgary,"North America, centre",33,121,10.332,17.998,14.065
+calgary,"North America, centre",65,36,7.806,20.337,14.065
+minneapolis,"North America, centre",17,400,4.265,7.162,5.614
+minneapolis,"North America, centre",33,121,3.48,7.79,5.614
+minneapolis,"North America, centre",65,36,2.042,9.349,5.614
+ottawa,"North America, centre",17,400,-4.198,-1.339,-2.751
+ottawa,"North America, centre",33,121,-5.056,-0.766,-2.751
+ottawa,"North America, centre",65,36,-5.385,-0.414,-2.751
+phoenix,"North America, centre",17,400,19.555,25.558,22.391
+phoenix,"North America, centre",33,121,18.29,27.052,22.391
+phoenix,"North America, centre",65,36,16.201,29.907,22.391
+raleigh,"North America, centre",17,411,-12.5,1.252,-5.868
+raleigh,"North America, centre",33,121,-17.306,3.879,-5.868
+raleigh,"North America, centre",65,36,-26.972,9.924,-5.868
+calgary_fringe,"North America, fringe",17,424,107.247,228.542,164.664
+calgary_fringe,"North America, fringe",33,121,80.811,250.88,164.664
+calgary_fringe,"North America, fringe",65,36,17.383,322.552,164.664
+minneapolis_fringe,"North America, fringe",17,400,83.854,153.518,119.303
+minneapolis_fringe,"North America, fringe",33,121,75.434,160.548,119.303
+minneapolis_fringe,"North America, fringe",65,36,53.511,177.475,119.303
+ottawa_fringe,"North America, fringe",17,400,-178.306,-71.5,-115.601
+ottawa_fringe,"North America, fringe",33,121,-260.052,-42.705,-115.601
+ottawa_fringe,"North America, fringe",65,36,-354.122,-29.347,-115.601
+phoenix_fringe,"North America, fringe",17,400,68.049,116.242,91.246
+phoenix_fringe,"North America, fringe",33,121,61.234,127.854,91.246
+phoenix_fringe,"North America, fringe",65,36,49.31,132.26,91.246
+raleigh_fringe,"North America, fringe",17,408,-374.646,-202.02,-278.702
+raleigh_fringe,"North America, fringe",33,121,-424.227,-167.066,-278.702
+raleigh_fringe,"North America, fringe",65,36,-515.613,-139.135,-278.702

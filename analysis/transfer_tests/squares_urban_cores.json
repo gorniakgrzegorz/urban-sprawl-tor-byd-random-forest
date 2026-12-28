@@ -1,0 +1,57 @@
+{
+ "_note": "10 x 10 km squares around city centres, defined before any computation (2026-12-28); half-height 0.045 deg of latitude, half-width 0.045/cos(lat) deg of longitude, as for the five European squares in analysis/run_site.py; CRS: UTM zone of the centroid (tool default).",
+ "written_utc": "2026-12-28T10:34:25+00:00",
+ "repo_commit": "46eb6a3e52690dec7b338008259199a171bf820c",
+ "sites": {
+  "phoenix": {
+   "centre_lon": -112.074,
+   "centre_lat": 33.448,
+   "bbox": [
+    -112.127932,
+    33.403,
+    -112.020068,
+    33.493
+   ]
+  },
+  "raleigh": {
+   "centre_lon": -78.639,
+   "centre_lat": 35.78,
+   "bbox": [
+    -78.694469,
+    35.735,
+    -78.583531,
+    35.825
+   ]
+  },
+  "minneapolis": {
+   "centre_lon": -93.265,
+   "centre_lat": 44.978,
+   "bbox": [
+    -93.328615,
+    44.933,
+    -93.201385,
+    45.023
+   ]
+  },
+  "calgary": {
+   "centre_lon": -114.066,
+   "centre_lat": 51.045,
+   "bbox": [
+    -114.137575,
+    51.0,
+    -113.994425,
+    51.09
+   ]
+  },
+  "ottawa": {
+   "centre_lon": -75.697,
+   "centre_lat": 45.421,
+   "bbox": [
+    -75.761112,
+    45.376,
+    -75.632888,
+    45.466
+   ]
+  }
+ }
+}

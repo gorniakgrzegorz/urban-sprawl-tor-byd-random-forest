@@ -1,0 +1,69 @@
+site,region,reference,null,d_mean_f1,ci_lo,ci_hi
+brno,Europe,WSF,mask M,1.035,-0.417,2.448
+brno,Europe,WSF,2015 series state,-0.866,-1.769,0.076
+brno,Europe,GISD30,mask M,3.188,1.765,4.671
+brno,Europe,GISD30,2015 series state,0.263,-0.523,1.204
+bydgoszcz,Europe,WSF,mask M,0.894,-0.172,2.108
+bydgoszcz,Europe,WSF,2015 series state,-0.671,-1.364,0.092
+bydgoszcz,Europe,GISD30,mask M,1.744,0.752,2.875
+bydgoszcz,Europe,GISD30,2015 series state,-0.314,-1.001,0.474
+olsztyn,Europe,WSF,mask M,5.027,3.573,6.793
+olsztyn,Europe,WSF,2015 series state,2.041,1.269,2.946
+olsztyn,Europe,GISD30,mask M,5.65,4.146,7.443
+olsztyn,Europe,GISD30,2015 series state,2.316,1.568,3.233
+opole,Europe,WSF,mask M,2.998,1.736,4.467
+opole,Europe,WSF,2015 series state,1.275,0.455,2.11
+opole,Europe,GISD30,mask M,4.347,2.965,5.712
+opole,Europe,GISD30,2015 series state,1.694,0.867,2.539
+rzeszow,Europe,WSF,mask M,12.528,10.431,14.507
+rzeszow,Europe,WSF,2015 series state,3.944,2.509,5.154
+rzeszow,Europe,GISD30,mask M,10.905,8.669,12.935
+rzeszow,Europe,GISD30,2015 series state,0.709,-1.135,2.168
+torun,Europe,WSF,mask M,-2.578,-4.07,-1.273
+torun,Europe,WSF,2015 series state,-1.838,-2.739,-1.039
+torun,Europe,GISD30,mask M,-0.522,-1.879,0.592
+torun,Europe,GISD30,2015 series state,-1.329,-2.271,-0.532
+zielona_gora,Europe,WSF,mask M,3.073,1.369,4.788
+zielona_gora,Europe,WSF,2015 series state,-0.062,-1.24,1.038
+zielona_gora,Europe,GISD30,mask M,3.953,2.23,5.717
+zielona_gora,Europe,GISD30,2015 series state,0.249,-0.851,1.29
+calgary,"North America, centre",WSF,mask M,-0.356,-1.412,0.742
+calgary,"North America, centre",WSF,2015 series state,-1.467,-2.274,-0.732
+calgary,"North America, centre",GISD30,mask M,-1.621,-2.582,-0.741
+calgary,"North America, centre",GISD30,2015 series state,-2.53,-3.271,-1.847
+minneapolis,"North America, centre",WSF,mask M,-1.312,-2.68,-0.045
+minneapolis,"North America, centre",WSF,2015 series state,-2.17,-2.91,-1.488
+minneapolis,"North America, centre",GISD30,mask M,-2.276,-3.479,-1.138
+minneapolis,"North America, centre",GISD30,2015 series state,-2.675,-3.372,-2.053
+ottawa,"North America, centre",WSF,mask M,2.0,1.274,2.802
+ottawa,"North America, centre",WSF,2015 series state,0.228,-0.085,0.545
+ottawa,"North America, centre",GISD30,mask M,1.774,1.053,2.51
+ottawa,"North America, centre",GISD30,2015 series state,-0.036,-0.318,0.226
+phoenix,"North America, centre",WSF,mask M,-3.599,-4.887,-2.26
+phoenix,"North America, centre",WSF,2015 series state,-2.95,-3.972,-1.909
+phoenix,"North America, centre",GISD30,mask M,-2.602,-3.92,-1.209
+phoenix,"North America, centre",GISD30,2015 series state,-2.183,-3.207,-1.084
+raleigh,"North America, centre",WSF,mask M,3.679,2.14,5.347
+raleigh,"North America, centre",WSF,2015 series state,-0.539,-1.417,0.324
+raleigh,"North America, centre",GISD30,mask M,5.238,3.679,6.85
+raleigh,"North America, centre",GISD30,2015 series state,-0.619,-1.457,0.205
+calgary_fringe,"North America, fringe",WSF,mask M,7.705,2.394,12.937
+calgary_fringe,"North America, fringe",WSF,2015 series state,4.271,-0.361,8.999
+calgary_fringe,"North America, fringe",GISD30,mask M,9.908,3.919,15.519
+calgary_fringe,"North America, fringe",GISD30,2015 series state,6.173,0.976,11.335
+minneapolis_fringe,"North America, fringe",WSF,mask M,13.711,10.444,17.168
+minneapolis_fringe,"North America, fringe",WSF,2015 series state,3.109,0.457,5.777
+minneapolis_fringe,"North America, fringe",GISD30,mask M,10.71,6.994,14.479
+minneapolis_fringe,"North America, fringe",GISD30,2015 series state,0.83,-2.211,3.815
+ottawa_fringe,"North America, fringe",WSF,mask M,22.172,19.028,24.928
+ottawa_fringe,"North America, fringe",WSF,2015 series state,12.865,9.992,15.089
+ottawa_fringe,"North America, fringe",GISD30,mask M,22.826,19.737,25.755
+ottawa_fringe,"North America, fringe",GISD30,2015 series state,13.448,10.356,16.052
+phoenix_fringe,"North America, fringe",WSF,mask M,7.607,5.187,9.653
+phoenix_fringe,"North America, fringe",WSF,2015 series state,4.659,2.657,6.447
+phoenix_fringe,"North America, fringe",GISD30,mask M,15.025,12.732,16.957
+phoenix_fringe,"North America, fringe",GISD30,2015 series state,12.348,10.301,14.114
+raleigh_fringe,"North America, fringe",WSF,mask M,0.886,-1.296,3.112
+raleigh_fringe,"North America, fringe",WSF,2015 series state,0.16,-0.801,1.093
+raleigh_fringe,"North America, fringe",GISD30,mask M,5.62,3.628,7.526
+raleigh_fringe,"North America, fringe",GISD30,2015 series state,2.66,1.727,3.556
