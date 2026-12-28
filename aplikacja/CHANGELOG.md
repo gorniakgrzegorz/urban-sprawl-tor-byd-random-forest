@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.2 (2026-12-28)
+- The computation is unchanged from 1.5.1: features, probabilities, series, maps and tables of a run are identical.
+- Correction of the evaluation results in `analysis/`: the WSF Evolution reference of the Rzeszów square had been read from one of the four tiles the square lies on. The Rzeszów rows of `sensitivity2.json`, `series_eval.json`, `ablation.json`, `multiscale_demo.json` and the derived values of `results.json` were recomputed with all four tiles; the other six areas are unchanged.
+- New folder `analysis/transfer_tests`: ten 10 × 10 km squares in five North American cities (urban cores and urban fringe), 60 combinations of threshold, extent mask and accumulation, comparison with GISD30, all variants against two reference products, paired bootstrap against two no-change maps, block-size check, SDG indicator 11.3.1 for 12 series variants.
+- Zenodo DOI of this version: to be added after the release.
+
 ## 1.5.1 (2026-12-02)
 - A run no longer leaves out an epoch silently. An epoch that cannot be computed is retried once; if it fails again, the run stops with an error (exit code 1 on the command line) and writes no series, and a second start with the same output folder reuses the stored features of the finished epochs. The earlier behaviour is available on request (`--skip-failed-epochs`, `pipeline.run(skip_failed_epochs=True)`): the epoch is listed in `metadata.json` (`skipped_epochs`) and the command line ends with exit code 2.
 - Zenodo DOI of this version: 10.5281/zenodo.24715202.
