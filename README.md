@@ -1,5 +1,7 @@
 # Seria zabudowy Torunia i Bydgoszczy 1975–2025 z klasyfikatora Random Forest uczonego na etykietach Dynamic World
 
+> **Land Cover Rewind now has its own repository:** https://github.com/gorniakgrzegorz/LandCoverRewind (application, command line tool and QGIS plugin). The copies in the folders `aplikacja` and `qgis_plugin` of this repository stay at version 1.5.1 and are no longer developed here.
+
 ## English summary
 
 Code and result data for reconstructing built-up expansion of Toruń and Bydgoszcz (Poland), 1975–2025. A Random Forest classifier trained only on present-day Dynamic World 2025 labels is applied backwards to archival Landsat imagery (1985–2025) and, through a sensor bridge at the 1985 epoch, to Landsat MSS imagery (1975 and 1980). The resulting built-up series is used to compute urban sprawl indicators, landscape metrics and the SDG 11.3.1 indicator (LCRPGR), including on the 1 km census grid of the 2011 and 2021 Polish censuses. `kod/` holds the Google Colab notebook (24 chapters, 167 code cells, without stored outputs); `tabele/` holds the result tables; `metadane/` holds model cards, the classifier register and file lists. Reproduction requires a Google Earth Engine account and project (variable `PROJEKT_GEE`) and the input files listed in `metadane/pliki_wejsciowe.csv`. Code: MIT; result data: CC BY 4.0. The notebook and data descriptions are in Polish.
